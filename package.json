@@ -1,0 +1,23 @@
+{
+  "name": "vaultscope-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/dev.mjs",
+    "build": "node src/build.mjs",
+    "deploy": "node src/build.mjs && npx wrangler@4 deploy",
+    "catalog": "node src/catalog.mjs"
+  },
+  "devDependencies": {
+    "@lobehub/icons-static-svg": "^1.107.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "devicon": "^2.18.0",
+    "geist": "^1.10.0",
+    "marked": "^18.0.0",
+    "simple-icons": "^16.41.0"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22"
+  }
+}

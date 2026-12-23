@@ -1,0 +1,1155 @@
+{
+ "date": "2026-12-22",
+ "apps": [
+  {
+   "slug": "nodvard-deck",
+   "name": "Nodvard Deck",
+   "category": "Productivity & Content",
+   "description": "Based on Nodvard Deck, developed by Nico Benks. VaultScope alone operates it and provides support. Runs rootless under /home/container. Licence: PolyForm Noncommercial 1.0.0, hosted with permission from Nodvard.",
+   "default_port": 8000,
+   "spdx_license": "PolyForm-Noncommercial-1.0.0",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 1024,
+   "min_disk_gb": 10,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "Europe/Berlin",
+     "key": "NODVARD_DECK_TIMEZONE",
+     "label": "Timezone"
+    },
+    {
+     "default": "",
+     "key": "NODVARD_DECK_TRUSTED_PROXIES",
+     "label": "Trusted Proxies"
+    },
+    {
+     "default": "",
+     "key": "NODVARD_DECK_COOKIE_SECURE",
+     "label": "Secure Cookies (0 or 1)"
+    }
+   ]
+  },
+  {
+   "slug": "bun",
+   "name": "Bun Runtime",
+   "category": "Developer Runtimes",
+   "description": "All-in-one fast JavaScript & TypeScript runtime, bundler, and package manager running live on OCD containers.",
+   "default_port": 3000,
+   "spdx_license": "MIT",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "index.js",
+     "key": "MAIN_FILE",
+     "label": "Entry File",
+     "required": true,
+     "secret": false
+    }
+   ]
+  },
+  {
+   "slug": "caddy",
+   "name": "Caddy Web Server & Proxy",
+   "category": "Web & Networking",
+   "description": "Fast, multi-platform web server and reverse proxy with automatic HTTPS by default.",
+   "default_port": 80,
+   "spdx_license": "Apache-2.0",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 256,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": []
+  },
+  {
+   "slug": "dart",
+   "name": "Dart VM Runtime",
+   "category": "Developer Runtimes",
+   "description": "Managed Dart server runtime container suited for backend services, Shelf APIs, and asynchronous workers.",
+   "default_port": 8080,
+   "spdx_license": "BSD-3-Clause",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": []
+  },
+  {
+   "slug": "deno",
+   "name": "Deno TypeScript Runtime",
+   "category": "Developer Runtimes",
+   "description": "Secure-by-default JavaScript and TypeScript runtime with Web Standards APIs and built-in dependency tooling.",
+   "default_port": 8000,
+   "spdx_license": "MIT",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "bot.js",
+     "key": "JS_FILE",
+     "label": "Main Script",
+     "required": true,
+     "secret": false
+    }
+   ]
+  },
+  {
+   "slug": "docker-container",
+   "name": "Docker Custom Container",
+   "category": "Developer Tools",
+   "description": "Universal rootless Pelican runtime container supporting Alpine, Node.js 20, or Debian Bookworm with instant HTTPS ingress.",
+   "default_port": 8080,
+   "spdx_license": "MIT",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": []
+  },
+  {
+   "slug": "elixir",
+   "name": "Elixir / BEAM Runtime",
+   "category": "Developer Runtimes",
+   "description": "Fault-tolerant Erlang/BEAM Elixir container runtime designed for distributed workers, Phoenix apps, and real-time sockets.",
+   "default_port": 4000,
+   "spdx_license": "Apache-2.0",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": []
+  },
+  {
+   "slug": "filebrowser",
+   "name": "FileBrowser Cloud Drive",
+   "category": "Files & Media",
+   "description": "Self-hosted web file manager for browsing, uploading, previewing, and sharing persistent container volumes.",
+   "default_port": 8080,
+   "spdx_license": "Apache-2.0",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 256,
+   "min_disk_gb": 10,
+   "deployable": true,
+   "env_schema": []
+  },
+  {
+   "slug": "forgejo",
+   "name": "Forgejo Git",
+   "category": "Developer Tools",
+   "description": "Community-governed lightweight Git forge with pull requests, packages, and Forgejo Actions CI/CD.",
+   "default_port": 3000,
+   "spdx_license": "GPL-3.0-or-later",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 1024,
+   "min_disk_gb": 15,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "https://git.vaultscope.dev",
+     "key": "FORGEJO__server__ROOT_URL",
+     "label": "Public URL"
+    }
+   ]
+  },
+  {
+   "slug": "gitea",
+   "name": "Gitea Git Hosting",
+   "category": "Developer Tools",
+   "description": "Painless self-hosted Git service written in Go with repositories, pull requests, issues, and CI webhooks.",
+   "default_port": 3000,
+   "spdx_license": "MIT",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 1024,
+   "min_disk_gb": 15,
+   "deployable": true,
+   "env_schema": []
+  },
+  {
+   "slug": "go",
+   "name": "Go Runtime",
+   "category": "Developer Runtimes",
+   "description": "Fast compiled Go runtime container building statically linked binaries with pre-configured module support.",
+   "default_port": 8080,
+   "spdx_license": "BSD-3-Clause",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "app",
+     "key": "EXECUTABLE",
+     "label": "Binary Name",
+     "required": true,
+     "secret": false
+    },
+    {
+     "default": "main",
+     "key": "GO_PACKAGE",
+     "label": "Go Package",
+     "required": true,
+     "secret": false
+    }
+   ]
+  },
+  {
+   "slug": "java",
+   "name": "Java JVM Runtime",
+   "category": "Developer Runtimes",
+   "description": "OpenJDK multi-version container runtime (Java 8 through Java 21) for Spring Boot, Ktor, and JAR microservices.",
+   "default_port": 8080,
+   "spdx_license": "GPL-2.0-with-classpath-exception",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 1024,
+   "min_disk_gb": 10,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "server.jar",
+     "key": "JARFILE",
+     "label": "Application JAR",
+     "required": true,
+     "secret": false
+    }
+   ]
+  },
+  {
+   "slug": "luvit",
+   "name": "Luvit LuaJIT Runtime",
+   "category": "Developer Runtimes",
+   "description": "Asynchronous I/O LuaJIT runtime container combining Node-style event loops with minimal memory footprint.",
+   "default_port": 8080,
+   "spdx_license": "Apache-2.0",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 256,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "app.lua",
+     "key": "LUA_FILE",
+     "label": "Main Lua File",
+     "required": true,
+     "secret": false
+    }
+   ]
+  },
+  {
+   "slug": "mariadb",
+   "name": "MariaDB Server",
+   "category": "Databases & Search",
+   "description": "High-performance open-source MySQL-compatible relational database server.",
+   "default_port": 3306,
+   "spdx_license": "GPL-2.0-only",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 1024,
+   "min_disk_gb": 20,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "appdb",
+     "key": "MARIADB_DATABASE",
+     "label": "Default Database"
+    },
+    {
+     "default": "appuser",
+     "key": "MARIADB_USER",
+     "label": "Application User"
+    },
+    {
+     "key": "MARIADB_PASSWORD",
+     "label": "Application Password",
+     "secret": true
+    }
+   ]
+  },
+  {
+   "slug": "nodejs",
+   "name": "Node.js Runtime",
+   "category": "Developer Runtimes",
+   "description": "Production Node.js runtime (v22–v26 LTS/Current) with npm/yarn support and automatic Pelican lifecycle recovery.",
+   "default_port": 3000,
+   "spdx_license": "MIT",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "index.js",
+     "key": "MAIN_FILE",
+     "label": "Entry File",
+     "required": true,
+     "secret": false
+    }
+   ]
+  },
+  {
+   "slug": "pocketbase",
+   "name": "PocketBase",
+   "category": "Developer Tools",
+   "description": "Open-source Go backend in 1 file with embedded SQLite, realtime subscriptions, auth, and admin UI.",
+   "default_port": 8090,
+   "spdx_license": "MIT",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": []
+  },
+  {
+   "slug": "postgres",
+   "name": "PostgreSQL",
+   "category": "Databases & Search",
+   "description": "Enterprise-grade ACID relational database with JSONB, pgvector, and automated point-in-time dumps.",
+   "default_port": 5432,
+   "spdx_license": "PostgreSQL",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 1024,
+   "min_disk_gb": 20,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "vaultscope",
+     "key": "POSTGRES_USER",
+     "label": "Superuser Name"
+    },
+    {
+     "key": "POSTGRES_PASSWORD",
+     "label": "Database Password",
+     "secret": true
+    },
+    {
+     "default": "appdb",
+     "key": "POSTGRES_DB",
+     "label": "Default Database"
+    }
+   ]
+  },
+  {
+   "slug": "python",
+   "name": "Python Runtime",
+   "category": "Developer Runtimes",
+   "description": "Managed Python container environment (Python 3.7–3.14) with automatic pip requirements installation on startup.",
+   "default_port": 8000,
+   "spdx_license": "PSF-2.0",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "app.py",
+     "key": "PY_FILE",
+     "label": "Python Entrypoint",
+     "required": true,
+     "secret": false
+    },
+    {
+     "default": "requirements.txt",
+     "key": "REQUIREMENTS_FILE",
+     "label": "Requirements File",
+     "required": true,
+     "secret": false
+    }
+   ]
+  },
+  {
+   "slug": "redis",
+   "name": "Redis Cache & Store",
+   "category": "Databases & Search",
+   "description": "High-throughput in-memory key-value store (Redis 7 with verified Redis 5/6/7 Pelican eggs) for caching and queues.",
+   "default_port": 6379,
+   "spdx_license": "BSD-3-Clause",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "",
+     "key": "SERVER_PASSWORD",
+     "label": "Redis Password",
+     "required": false,
+     "secret": true
+    }
+   ]
+  },
+  {
+   "slug": "rust",
+   "name": "Rust Cargo Runtime",
+   "category": "Developer Runtimes",
+   "description": "Memory-safe Rust application container with Cargo build toolchain and zero-overhead native binary execution.",
+   "default_port": 8080,
+   "spdx_license": "MIT",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 1024,
+   "min_disk_gb": 10,
+   "deployable": true,
+   "env_schema": []
+  },
+  {
+   "slug": "uptime-kuma",
+   "name": "Uptime Kuma",
+   "category": "Monitoring & Analytics",
+   "description": "Self-hosted monitoring tool for HTTP(s), TCP, DNS, Docker containers, and public status pages.",
+   "default_port": 3001,
+   "spdx_license": "MIT",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": []
+  },
+  {
+   "slug": "ntfy",
+   "name": "ntfy Push Notifications",
+   "category": "Monitoring & Analytics",
+   "description": "Send push notifications to your phone or desktop via simple PUT/POST HTTP requests.",
+   "default_port": 80,
+   "spdx_license": "Apache-2.0",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 512,
+   "min_disk_gb": 5,
+   "deployable": true,
+   "env_schema": []
+  }
+ ],
+ "games": [
+  {
+   "slug": "game-fivem",
+   "name": "FiveM",
+   "category": "Game Servers",
+   "description": "GTA V multiplayer server (FXServer) with txAdmin. Needs your free Cfx.re licence key; more than 48 slots need your own Cfx.re subscription.",
+   "default_port": 30120,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 4096,
+   "min_disk_gb": 25,
+   "deployable": true,
+   "env_schema": [
+    {
+     "help": "Create one for free at portal.cfx.re.",
+     "key": "FIVEM_LICENSE",
+     "label": "Cfx.re licence key",
+     "required": true,
+     "secret": true
+    },
+    {
+     "default": "VaultScope FiveM Server",
+     "key": "SERVER_HOSTNAME",
+     "label": "Server name"
+    },
+    {
+     "default": "48",
+     "key": "MAX_PLAYERS",
+     "label": "Max players"
+    }
+   ]
+  },
+  {
+   "slug": "game-minecraft-curseforge",
+   "name": "Minecraft: CurseForge modpack",
+   "category": "Game Servers",
+   "description": "Installs any CurseForge server modpack by project ID.",
+   "default_port": 25565,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 6144,
+   "min_disk_gb": 30,
+   "deployable": false,
+   "env_schema": [
+    {
+     "key": "PROJECT_ID",
+     "label": "CurseForge project ID",
+     "required": true
+    },
+    {
+     "key": "VERSION_ID",
+     "label": "File ID (empty = latest)"
+    }
+   ]
+  },
+  {
+   "slug": "game-minecraft-ftb",
+   "name": "Minecraft: FTB modpack",
+   "category": "Game Servers",
+   "description": "Installs a Feed The Beast modpack by ID or search term.",
+   "default_port": 25565,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 6144,
+   "min_disk_gb": 30,
+   "deployable": true,
+   "env_schema": [
+    {
+     "key": "FTB_MODPACK_ID",
+     "label": "FTB modpack ID"
+    },
+    {
+     "key": "FTB_SEARCH_TERM",
+     "label": "Or: modpack name"
+    },
+    {
+     "key": "FTB_MODPACK_VERSION_ID",
+     "label": "Modpack version ID (empty = latest)"
+    }
+   ]
+  },
+  {
+   "slug": "game-minecraft-fabric",
+   "name": "Minecraft: Fabric",
+   "category": "Game Servers",
+   "description": "Lightweight mod loader for Minecraft Java. Supports Fabric mods.",
+   "default_port": 25565,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 2048,
+   "min_disk_gb": 15,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "latest",
+     "key": "MC_VERSION",
+     "label": "Minecraft version"
+    },
+    {
+     "default": "latest",
+     "key": "LOADER_VERSION",
+     "label": "Fabric loader version"
+    }
+   ]
+  },
+  {
+   "slug": "game-minecraft-forge",
+   "name": "Minecraft: Forge",
+   "category": "Game Servers",
+   "description": "The classic Minecraft mod loader. Supports Forge mods and modpacks.",
+   "default_port": 25565,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 4096,
+   "min_disk_gb": 25,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "latest",
+     "key": "MC_VERSION",
+     "label": "Minecraft version"
+    },
+    {
+     "default": "recommended",
+     "key": "BUILD_TYPE",
+     "label": "Forge build",
+     "options": [
+      "recommended",
+      "latest"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "game-minecraft-modrinth",
+   "name": "Minecraft: Modrinth modpack",
+   "category": "Game Servers",
+   "description": "Installs any Modrinth server modpack by project ID or slug.",
+   "default_port": 25565,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 4096,
+   "min_disk_gb": 25,
+   "deployable": true,
+   "env_schema": [
+    {
+     "key": "PROJECT_ID",
+     "label": "Modrinth project ID or slug",
+     "required": true
+    },
+    {
+     "default": "latest",
+     "key": "VERSION_ID",
+     "label": "Modpack version"
+    }
+   ]
+  },
+  {
+   "slug": "game-minecraft-neoforge",
+   "name": "Minecraft: NeoForge",
+   "category": "Game Servers",
+   "description": "Modern Forge successor for current Minecraft versions. Supports NeoForge mods.",
+   "default_port": 25565,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 4096,
+   "min_disk_gb": 25,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "latest",
+     "key": "MC_VERSION",
+     "label": "Minecraft version"
+    }
+   ]
+  },
+  {
+   "slug": "game-minecraft-paper",
+   "name": "Minecraft: Paper",
+   "category": "Game Servers",
+   "description": "High-performance Minecraft Java server with plugin support (Bukkit/Spigot/Paper plugins). The usual choice for survival and community servers.",
+   "default_port": 25565,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 2048,
+   "min_disk_gb": 15,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "latest",
+     "key": "MINECRAFT_VERSION",
+     "label": "Minecraft version"
+    }
+   ]
+  },
+  {
+   "slug": "game-minecraft-purpur",
+   "name": "Minecraft: Purpur",
+   "category": "Game Servers",
+   "description": "A Paper fork with extra gameplay settings. Runs Paper and Spigot plugins.",
+   "default_port": 25565,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 2048,
+   "min_disk_gb": 15,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "latest",
+     "key": "MINECRAFT_VERSION",
+     "label": "Minecraft version"
+    }
+   ]
+  },
+  {
+   "slug": "game-minecraft-vanilla",
+   "name": "Minecraft: Vanilla",
+   "category": "Game Servers",
+   "description": "The official Minecraft Java server from Mojang, without plugins or mods.",
+   "default_port": 25565,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 2048,
+   "min_disk_gb": 15,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "latest",
+     "key": "VANILLA_VERSION",
+     "label": "Minecraft version"
+    }
+   ]
+  },
+  {
+   "slug": "game-palworld",
+   "name": "Palworld",
+   "category": "Game Servers",
+   "description": "Pocketpair's Palworld dedicated server with crossplay (Steam, Xbox, PS5, Mac). Restarts daily to keep memory use in check.",
+   "default_port": 8211,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 8192,
+   "min_disk_gb": 30,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "VaultScope Palworld Server",
+     "key": "SERVER_NAME",
+     "label": "Server name"
+    },
+    {
+     "key": "SERVER_PASSWORD",
+     "label": "Join password (optional)",
+     "secret": true
+    },
+    {
+     "default": "32",
+     "key": "MAX_PLAYERS",
+     "label": "Max players"
+    }
+   ]
+  },
+  {
+   "slug": "game-rust",
+   "name": "Rust",
+   "category": "Game Servers",
+   "description": "Facepunch Rust dedicated server. Vanilla, Oxide (uMod) or Carbon for plugins.",
+   "default_port": 28015,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 10240,
+   "min_disk_gb": 30,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "VaultScope Rust Server",
+     "key": "SERVER_HOSTNAME",
+     "label": "Server name"
+    },
+    {
+     "default": "vanilla",
+     "key": "FRAMEWORK",
+     "label": "Mod framework",
+     "options": [
+      "vanilla",
+      "oxide",
+      "carbon"
+     ]
+    },
+    {
+     "default": "3000",
+     "key": "WORLD_SIZE",
+     "label": "Map size"
+    },
+    {
+     "key": "WORLD_SEED",
+     "label": "Map seed (empty = random)"
+    }
+   ]
+  },
+  {
+   "slug": "game-satisfactory",
+   "name": "Satisfactory",
+   "category": "Game Servers",
+   "description": "Coffee Stain's factory-building game, dedicated server for up to 4 players by default.",
+   "default_port": 7777,
+   "spdx_license": "LicenseRef-Proprietary",
+   "min_cpu_cores": "1.00",
+   "min_ram_mb": 10240,
+   "min_disk_gb": 30,
+   "deployable": true,
+   "env_schema": [
+    {
+     "default": "4",
+     "key": "MAX_PLAYERS",
+     "label": "Max players"
+    },
+    {
+     "default": "3",
+     "key": "NUM_AUTOSAVES",
+     "label": "Autosaves kept"
+    }
+   ]
+  }
+ ],
+ "products": [
+  {
+   "name": "SFTP - Basic",
+   "category": "Storage",
+   "price": "8.40",
+   "trial_days": 7,
+   "hidden": false,
+   "specs": {
+    "connections": "Unlimited",
+    "location": "Falkenstein, DE",
+    "protocols": "SFTP, SCP, FTPS, WebDAV",
+    "snapshots": "Daily Included",
+    "storage": "150 GB Storage",
+    "storage_gb": "150",
+    "traffic": "Unmetered / Fair Use"
+   }
+  },
+  {
+   "name": "SFTP - Enterprise",
+   "category": "Storage",
+   "price": "19.99",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "connections": "Unlimited",
+    "location": "Falkenstein, DE",
+    "protocols": "SFTP, SCP, FTPS, WebDAV",
+    "snapshots": "Daily Included",
+    "storage": "1000 GB",
+    "storage_gb": "1000",
+    "traffic": "Unmetered / Fair Use"
+   }
+  },
+  {
+   "name": "SFTP - Pro ",
+   "category": "Storage",
+   "price": "11.99",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "connections": "Unlimited",
+    "location": "Falkenstein, DE",
+    "protocols": "SFTP, SCP, FTPS, WebDAV",
+    "snapshots": "Daily Included",
+    "storage": "500 GB Storage",
+    "storage_gb": "500",
+    "traffic": "Unmetered / Fair Use"
+   }
+  },
+  {
+   "name": "Pre-Order - AMD Epyc 4545P 256GB (EU)",
+   "category": "dedicated",
+   "price": "590.08",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "configurable_options": true,
+    "cpu": "AMD Epyc 4545P",
+    "datacenter": "NL",
+    "detail": "AMD Epyc 4545P<br />\r\n256 GB DDR5 RAM<br />\r\n4 TB NVMe (PCIe 4.0)<br />\r\nFirst Available EU Data Center<br />\r\nUp to 2 Week Setup Time",
+    "disk": "4 TB NVMe (PCIe 4.0)",
+    "ipmi": "Dedicated KVM Access with Virtual Media",
+    "location": "Amsterdam, NL",
+    "preorder": true,
+    "ram": "256 GB DDR5 RAM",
+    "server_type": "425",
+    "traffic": "Unmetered",
+    "uplink": "1 Gbps Unmetered"
+   }
+  },
+  {
+   "name": "Pre-Order - AMD Ryzen 9950X 256GB (EU)",
+   "category": "dedicated",
+   "price": "643.82",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "configurable_options": true,
+    "cpu": "AMD Ryzen 9950X",
+    "datacenter": "NL",
+    "detail": "AMD Ryzen 9950X<br />\r\n256 GB DDR5 RAM<br />\r\n2 x 4 TB NVMe (PCIe 4.0)<br />\r\nFirst Available EU Data Center<br />\r\nUp to 2 Week Setup Time",
+    "disk": "2 x 4 TB NVMe (PCIe 4.0)",
+    "ipmi": "Dedicated KVM Access with Virtual Media",
+    "location": "Amsterdam, NL",
+    "preorder": true,
+    "ram": "256 GB DDR5 RAM",
+    "server_type": "424",
+    "traffic": "Unmetered",
+    "uplink": "1 Gbps Unmetered"
+   }
+  },
+  {
+   "name": "Rapid Deploy Server - AMD Epyc 4545P 128GB (NL)",
+   "category": "dedicated",
+   "price": "321.37",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "configurable_options": true,
+    "cpu": "AMD Epyc 4545P",
+    "datacenter": "NL",
+    "detail": "AMD Epyc 4545P<br />\r\n128 GB DDR5 RAM<br />\r\n2 TB NVMe<br />\r\nAmsterdam, NL Data Center",
+    "disk": "2 TB NVMe",
+    "ipmi": "Dedicated KVM Access with Virtual Media",
+    "location": "Amsterdam, NL",
+    "preorder": false,
+    "ram": "128 GB DDR5 RAM",
+    "server_type": "428",
+    "traffic": "Unmetered",
+    "uplink": "1 Gbps Unmetered"
+   }
+  },
+  {
+   "name": "Rapid Deploy Server - AMD Epyc 4545P 256GB (NL)",
+   "category": "dedicated",
+   "price": "590.08",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "configurable_options": true,
+    "cpu": "AMD Epyc 4545P",
+    "datacenter": "NL",
+    "detail": "AMD Epyc 4545P<br />\r\n256 GB DDR5 RAM<br />\r\n4 TB NVMe<br />\r\nAmsterdam, NL Data Center",
+    "disk": "4 TB NVMe",
+    "ipmi": "Dedicated KVM Access with Virtual Media",
+    "location": "Amsterdam, NL",
+    "preorder": false,
+    "ram": "256 GB DDR5 RAM",
+    "server_type": "427",
+    "traffic": "Unmetered",
+    "uplink": "1 Gbps Unmetered"
+   }
+  },
+  {
+   "name": "Rapid Deploy Server - AMD Epyc 4545P GPU (NL)",
+   "category": "dedicated",
+   "price": "1073.75",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "configurable_options": true,
+    "cpu": "AMD Epyc 4545P",
+    "datacenter": "NL",
+    "detail": "AMD Epyc 4545P<br />\r\n128 GB DDR5 RAM<br />\r\n1TB NVMe<br />\r\nNVIDIA RTX PRO 4500 Blackwell GPU<br />\r\nAmsterdam, Netherlands Data Center",
+    "disk": "1TB NVMe",
+    "gpu": "NVIDIA RTX PRO 4500 Blackwell GPU",
+    "ipmi": "Dedicated KVM Access with Virtual Media",
+    "location": "Amsterdam, NL",
+    "preorder": false,
+    "ram": "128 GB DDR5 RAM",
+    "server_type": "444",
+    "traffic": "Unmetered",
+    "uplink": "1 Gbps Unmetered"
+   }
+  },
+  {
+   "name": "Rapid Deploy Server - AMD Ryzen 9950X 256GB (NL)",
+   "category": "dedicated",
+   "price": "643.82",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "configurable_options": true,
+    "cpu": "AMD Ryzen 9950X",
+    "datacenter": "NL",
+    "detail": "AMD Ryzen 9950X<br />\r\n256GB DDR5 RAM<br />\r\n2 x 4 TB NVMe (PCIe 4.0)<br />\r\nAmsterdam, NL Data Center",
+    "disk": "2 x 4 TB NVMe (PCIe 4.0)",
+    "ipmi": "Dedicated KVM Access with Virtual Media",
+    "location": "Amsterdam, NL",
+    "preorder": false,
+    "ram": "256GB DDR5 RAM",
+    "server_type": "426",
+    "traffic": "Unmetered",
+    "uplink": "1 Gbps Unmetered"
+   }
+  },
+  {
+   "name": "Game Server 10 GB",
+   "category": "gameserver",
+   "price": "15.00",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "backups": "3 backup slots",
+    "cpu": "3 vCPU (Shared, Ryzen 5 3600)",
+    "cpu_cores": "3",
+    "cpu_pct": "300",
+    "detail": "10 GB RAM<br />3 vCPU (Shared)<br />50 GB Storage<br />3 backup slots<br />Falkenstein, DE (DE-FSN1)",
+    "disk": "50 GB Storage",
+    "disk_gb": "50",
+    "location": "Falkenstein, DE (DE-FSN1)",
+    "ram": "10 GB RAM",
+    "ram_mb": "10240",
+    "runtime": "Pelican Panel (ocd.vaultscope.de)",
+    "tier_key": "g10",
+    "traffic": "Unmetered / Fair Use",
+    "uplink": "1 Gbps Shared"
+   }
+  },
+  {
+   "name": "Game Server 12 GB",
+   "category": "gameserver",
+   "price": "18.00",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "backups": "3 backup slots",
+    "cpu": "4 vCPU (Shared, Ryzen 5 3600)",
+    "cpu_cores": "4",
+    "cpu_pct": "400",
+    "detail": "12 GB RAM<br />4 vCPU (Shared)<br />60 GB Storage<br />3 backup slots<br />Falkenstein, DE (DE-FSN1)",
+    "disk": "60 GB Storage",
+    "disk_gb": "60",
+    "location": "Falkenstein, DE (DE-FSN1)",
+    "ram": "12 GB RAM",
+    "ram_mb": "12288",
+    "runtime": "Pelican Panel (ocd.vaultscope.de)",
+    "tier_key": "g12",
+    "traffic": "Unmetered / Fair Use",
+    "uplink": "1 Gbps Shared"
+   }
+  },
+  {
+   "name": "Game Server 16 GB",
+   "category": "gameserver",
+   "price": "24.00",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "backups": "3 backup slots",
+    "cpu": "4 vCPU (Shared, Ryzen 5 3600)",
+    "cpu_cores": "4",
+    "cpu_pct": "400",
+    "detail": "16 GB RAM<br />4 vCPU (Shared)<br />80 GB Storage<br />3 backup slots<br />Falkenstein, DE (DE-FSN1)",
+    "disk": "80 GB Storage",
+    "disk_gb": "80",
+    "location": "Falkenstein, DE (DE-FSN1)",
+    "ram": "16 GB RAM",
+    "ram_mb": "16384",
+    "runtime": "Pelican Panel (ocd.vaultscope.de)",
+    "tier_key": "g16",
+    "traffic": "Unmetered / Fair Use",
+    "uplink": "1 Gbps Shared"
+   }
+  },
+  {
+   "name": "Game Server 2 GB",
+   "category": "gameserver",
+   "price": "3.00",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "backups": "3 backup slots",
+    "cpu": "1 vCPU (Shared, Ryzen 5 3600)",
+    "cpu_cores": "1",
+    "cpu_pct": "100",
+    "detail": "2 GB RAM<br />1 vCPU (Shared)<br />15 GB Storage<br />3 backup slots<br />Falkenstein, DE (DE-FSN1)",
+    "disk": "15 GB Storage",
+    "disk_gb": "15",
+    "location": "Falkenstein, DE (DE-FSN1)",
+    "ram": "2 GB RAM",
+    "ram_mb": "2048",
+    "runtime": "Pelican Panel (ocd.vaultscope.de)",
+    "tier_key": "g2",
+    "traffic": "Unmetered / Fair Use",
+    "uplink": "1 Gbps Shared"
+   }
+  },
+  {
+   "name": "Game Server 4 GB",
+   "category": "gameserver",
+   "price": "6.00",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "backups": "3 backup slots",
+    "cpu": "2 vCPU (Shared, Ryzen 5 3600)",
+    "cpu_cores": "2",
+    "cpu_pct": "200",
+    "detail": "4 GB RAM<br />2 vCPU (Shared)<br />25 GB Storage<br />3 backup slots<br />Falkenstein, DE (DE-FSN1)",
+    "disk": "25 GB Storage",
+    "disk_gb": "25",
+    "location": "Falkenstein, DE (DE-FSN1)",
+    "ram": "4 GB RAM",
+    "ram_mb": "4096",
+    "runtime": "Pelican Panel (ocd.vaultscope.de)",
+    "tier_key": "g4",
+    "traffic": "Unmetered / Fair Use",
+    "uplink": "1 Gbps Shared"
+   }
+  },
+  {
+   "name": "Game Server 6 GB",
+   "category": "gameserver",
+   "price": "9.00",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "backups": "3 backup slots",
+    "cpu": "2 vCPU (Shared, Ryzen 5 3600)",
+    "cpu_cores": "2",
+    "cpu_pct": "200",
+    "detail": "6 GB RAM<br />2 vCPU (Shared)<br />30 GB Storage<br />3 backup slots<br />Falkenstein, DE (DE-FSN1)",
+    "disk": "30 GB Storage",
+    "disk_gb": "30",
+    "location": "Falkenstein, DE (DE-FSN1)",
+    "ram": "6 GB RAM",
+    "ram_mb": "6144",
+    "runtime": "Pelican Panel (ocd.vaultscope.de)",
+    "tier_key": "g6",
+    "traffic": "Unmetered / Fair Use",
+    "uplink": "1 Gbps Shared"
+   }
+  },
+  {
+   "name": "Game Server 8 GB",
+   "category": "gameserver",
+   "price": "12.00",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "backups": "3 backup slots",
+    "cpu": "3 vCPU (Shared, Ryzen 5 3600)",
+    "cpu_cores": "3",
+    "cpu_pct": "300",
+    "detail": "8 GB RAM<br />3 vCPU (Shared)<br />40 GB Storage<br />3 backup slots<br />Falkenstein, DE (DE-FSN1)",
+    "disk": "40 GB Storage",
+    "disk_gb": "40",
+    "location": "Falkenstein, DE (DE-FSN1)",
+    "ram": "8 GB RAM",
+    "ram_mb": "8192",
+    "runtime": "Pelican Panel (ocd.vaultscope.de)",
+    "tier_key": "g8",
+    "traffic": "Unmetered / Fair Use",
+    "uplink": "1 Gbps Shared"
+   }
+  },
+  {
+   "name": "OCD Container Pro Stack",
+   "category": "odp",
+   "price": "9.99",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "backups": "Automated Persistent Volume Snapshots",
+    "cpu": "4 vCPU (Shared)",
+    "cpu_cores": "4",
+    "detail": "4 vCPU (Shared)<br />8 GB RAM (Shared)<br />100 GB Enterprise HDD Persistent Volume<br />Unmetered / Fair Use Traffic<br />Falkenstein, DE (DE-FSN1)",
+    "disk": "100 GB Enterprise HDD Persistent Volume",
+    "disk_gb": "100",
+    "location": "Falkenstein, DE (DE-FSN1)",
+    "ram": "8 GB RAM (Shared)",
+    "ram_mb": "8192",
+    "runtime": "ocd.vaultscope.de",
+    "subdomains": "1 *.vaultscope.dev Slot Included",
+    "tier_key": "pro",
+    "traffic": "Unmetered / Fair Use",
+    "uplink": "1 Gbps Shared"
+   }
+  },
+  {
+   "name": "OCD Container Standard",
+   "category": "odp",
+   "price": "5.99",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "backups": "Automated Persistent Volume Snapshots",
+    "cpu": "2 vCPU (Shared)",
+    "cpu_cores": "2",
+    "detail": "2 vCPU (Shared)<br />4 GB RAM (Shared)<br />40 GB Enterprise HDD Persistent Volume<br />Unmetered / Fair Use Traffic<br />Falkenstein, DE (DE-FSN1)",
+    "disk": "40 GB Enterprise HDD Persistent Volume",
+    "disk_gb": "40",
+    "location": "Falkenstein, DE (DE-FSN1)",
+    "ram": "4 GB RAM (Shared)",
+    "ram_mb": "4096",
+    "runtime": "ocd.vaultscope.de",
+    "subdomains": "1 *.vaultscope.dev Slot Included",
+    "tier_key": "standard",
+    "traffic": "Unmetered / Fair Use",
+    "uplink": "1 Gbps Shared"
+   }
+  },
+  {
+   "name": "OCD Container Starter",
+   "category": "odp",
+   "price": "2.49",
+   "trial_days": null,
+   "hidden": false,
+   "specs": {
+    "backups": "Automated Persistent Volume Snapshots",
+    "cpu": "1 vCPU (Shared)",
+    "cpu_cores": "1",
+    "detail": "1 vCPU (Shared)<br />1 GB RAM (Shared)<br />15 GB Enterprise HDD Persistent Volume<br />Unmetered / Fair Use Traffic<br />Falkenstein, DE (DE-FSN1)",
+    "disk": "15 GB Enterprise HDD Persistent Volume",
+    "disk_gb": "15",
+    "location": "Falkenstein, DE (DE-FSN1)",
+    "ram": "1 GB RAM (Shared)",
+    "ram_mb": "1024",
+    "runtime": "ocd.vaultscope.de",
+    "subdomains": "1 *.vaultscope.dev Slot Included",
+    "tier_key": "starter",
+    "traffic": "Unmetered / Fair Use",
+    "uplink": "1 Gbps Shared"
+   }
+  }
+ ]
+}

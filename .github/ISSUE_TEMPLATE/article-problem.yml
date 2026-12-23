@@ -1,0 +1,22 @@
+name: Wrong or unclear article
+description: Something in an article is wrong, outdated or hard to follow.
+title: "Fix: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Article address
+      placeholder: https://docs.vaultscope.de/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Issues are public. Leave out keys, passwords and account details.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What it should say

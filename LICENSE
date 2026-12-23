@@ -1,0 +1,55 @@
+VaultScope Content License, Version 1.0
+
+Copyright (c) 2026 VaultScope. All rights reserved.
+Contact: opensource@vaultscope.de
+
+This repository is public so that people can read it and contribute articles.
+It is not open source.
+
+1. Definitions
+   "Work" means everything in this repository: articles, images, source code,
+   styles, configuration and design. "Contribution" means any text, image or
+   other material you submit to this repository, for example in a pull request
+   or an issue.
+
+2. What you may do
+   You may, free of charge:
+   a. read the Work and link to it;
+   b. fork and clone the repository, change it and build it on your own computer,
+      only to prepare and submit Contributions;
+   c. copy the commands, configuration examples and code samples shown inside
+      articles and use them to set up and run your own services;
+   d. quote short passages with a link to the source.
+
+3. What you may not do
+   Without prior written permission from VaultScope you may not publish, host,
+   redistribute, sell or sublicense the Work or a changed version of it, or use
+   its source code or design in another project. Rights that the terms of the
+   hosting platform give other users, such as viewing and forking on GitHub,
+   are not affected.
+
+4. Contributions
+   By submitting a Contribution you grant VaultScope a worldwide, perpetual,
+   irrevocable, royalty-free, transferable and sublicensable right to use,
+   copy, change, publish, distribute and relicense it, in any form and medium,
+   with or without naming you. You confirm that you wrote the Contribution or
+   have the right to grant this, and that it does not infringe anyone's rights.
+   VaultScope is not obliged to accept or publish a Contribution.
+
+5. Trademarks
+   "VaultScope" and the VaultScope logo are not licensed. Other product names
+   and logos belong to their owners and are used only to identify them.
+
+6. Third-party material
+   Fonts, libraries and icon sets keep their own licences, listed in
+   THIRD_PARTY_NOTICES.md. This licence does not restrict them.
+
+7. No warranty
+   The Work is provided "as is", without warranty of any kind. To the extent the
+   law allows, VaultScope is not liable for any damage arising from its use.
+   Liability that cannot be excluded by law, including for intent and gross
+   negligence and for injury to life, body or health, remains.
+
+8. General
+   German law applies. Mandatory consumer protection law is not affected. If a
+   provision is invalid, the others remain in force.

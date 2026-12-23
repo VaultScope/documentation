@@ -1,0 +1,22 @@
+name: Request a new article
+description: Something you needed and could not find.
+title: "Article: "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What did you want to do
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Game, app or feature
+    validations:
+      required: true
+  - type: checkboxes
+    id: write
+    attributes:
+      label: Writing it
+      options:
+        - label: I would like to write this article myself

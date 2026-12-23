@@ -1,0 +1,11 @@
+// Categories in sidebar order; `icon` is the inside of a 24x24 line drawing. Each page is a file in content/ without ".md".
+export default [
+  { title: 'Getting started', icon: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', about: 'Your first steps, the dashboard and how ordering works.', pages: ['index', 'getting-started/quickstart', 'getting-started/dashboard', 'getting-started/ordering', 'getting-started/plans'] },
+  { title: 'Account and billing', icon: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>', about: 'Sign-in, security, invoices, emails and policies.', pages: ['account/account-and-security', 'account/notifications', 'account/billing', 'account/policies'] },
+  { title: 'One-Click Deploy', icon: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>', about: 'Run apps without managing a server.', pages: ['ocd/overview', 'ocd/first-app', 'ocd/catalog', 'ocd/domains', 'ocd/databases', 'ocd/export', 'ocd/panel'] },
+  { title: 'Servers and storage', icon: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>', about: 'Game servers, SFTP storage, dedicated, VPS and managed.', pages: ['game-servers/game-servers', 'game-servers/games', 'storage/sftp-storage', 'servers/dedicated', 'servers/cloud-vps', 'servers/managed'] },
+  { title: 'Apps and bots', icon: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>', about: 'Manage services from your phone or Discord.', pages: ['apps/mobile', 'apps/discord'] },
+  { title: 'REST API', icon: '<path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>', about: 'Keys, tutorials, every endpoint and errors.', pages: ['api/quickstart', 'api/keys', 'api/tutorials', 'api/orders', 'api/reference', 'api/errors'] },
+  { title: 'AI assistants (MCP)', icon: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 17v4M17 19h4"/>', about: 'Connect Claude, Codex, Antigravity, Gemini and others.', pages: ['mcp/overview', 'mcp/setup', 'mcp/tutorial', 'mcp/tools', 'mcp/troubleshooting'] },
+  { title: 'Help', icon: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>', about: 'Support, fixes, common questions and terms.', pages: ['help/support', 'help/troubleshooting', 'help/faq', 'help/glossary'] },
+];

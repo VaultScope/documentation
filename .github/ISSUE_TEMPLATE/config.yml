@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help with your server or account
+    url: https://vaultscope.de/dashboard/support
+    about: Open a support ticket. Issues here are public.
+  - name: Security problem
+    url: https://github.com/VaultScope/documentation/security/policy
+    about: Report it privately by email, not as an issue.

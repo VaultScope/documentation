@@ -1,0 +1,36 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Outside contributions change articles only
+        if: github.event_name == 'pull_request' && !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          other=$(git diff --name-only "$BASE"...HEAD | grep -vE '^(content/|src/nav\.mjs$)' || true)
+          if [ -n "$other" ]; then
+            echo "Only content/ and src/nav.mjs may change. Also changed:"
+            echo "$other"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build

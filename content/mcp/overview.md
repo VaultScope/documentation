@@ -1,0 +1,41 @@
+---
+related: mcp/tutorial, mcp/tools, api/keys
+ref: Model Context Protocol | https://modelcontextprotocol.io
+ref: Dashboard: API keys | https://vaultscope.de/dashboard/api
+---
+
+# AI assistants (MCP)
+
+The Model Context Protocol (MCP) lets an AI assistant use VaultScope as a tool: look up apps and prices, check services, read logs, deploy apps and file tickets, within the permissions of the key you give it.
+
+| Setting | Value |
+|---|---|
+| Endpoint | `https://mcp.vaultscope.dev/mcp` |
+| Transport | Streamable HTTP |
+| Discovery | `https://mcp.vaultscope.dev/.well-known/mcp.json` |
+| Authentication | `Authorization: Bearer vs_live_…` (optional) |
+
+Without a key the assistant can only use the public catalog tools. With a key it acts on your account. It never pays: paid orders come back as a checkout link for you to open.
+
+## Connect
+
+[Set up your assistant](setup.md) covers Claude Code, Codex, Antigravity, Gemini CLI, Claude Desktop, Cursor, VS Code and other clients.
+
+## Security
+
+- Every call is checked against the key's [permissions and channels](../api/keys.md#permissions). The assistant cannot exceed them.
+- Never available: payments, key management, profile, password and 2FA changes, service passwords, IPMI and consoles, database password resets.
+- Stopping, killing, cancelling, reinstalling and changing variables require confirmation.
+- Passwords and credentials are removed from what the assistant receives. OCD variable values are redacted unless the key has `ocd:manage`.
+- Logs, ticket replies and web pages can contain text that tries to instruct the assistant. Keep keys narrow and read confirmation requests before approving.
+- Do not switch on "auto approve" or "trust" options for tools that change things.
+
+## Run the server yourself
+
+The server is open source and also runs locally over stdio:
+
+```bash
+VAULTSCOPE_API_URL=https://api.vaultscope.de/api VAULTSCOPE_TOKEN=vs_live_... node dist/cli.js
+```
+
+It then calls the REST API directly, so the key needs the **REST API** channel.
