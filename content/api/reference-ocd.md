@@ -823,6 +823,86 @@ curl -s "https://api.vaultscope.de/api/storefront/ocd/instances/ID/usage" \
 }
 ```
 
+## GET /ocd/instances/{id}/variables
+
+The variables you added to an app that runs your own code. Needs `ocd:manage`, because the values are included.
+
+Permission: `ocd:manage`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | UUID | yes |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/ocd/instances/ID/variables" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "unavailable": "…",
+  "variables": {}
+}
+```
+
+## PUT /ocd/instances/{id}/variables
+
+Replace the variables you added. They apply after a restart.
+
+Permission: `ocd:manage`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Content-Type` | `application/json` | yes |
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | UUID | yes |
+
+**Body**
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `variables` | object | yes | Name and value, at most 64. Replaces the whole set. Settings of the app itself are not accepted. |
+
+**Request**
+
+```bash
+curl -s -X PUT "https://api.vaultscope.de/api/storefront/ocd/instances/ID/variables" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"variables":{"DISCORD_TOKEN":"your-token"}}'
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "ok": true
+}
+```
+
+Can also return `400`; see [errors](errors.md#status-codes).
+
 ## GET /ocd/instances/{id}/version
 
 The installed version and whether a newer one is available.

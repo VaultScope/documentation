@@ -7,7 +7,7 @@ ref: OpenAPI specification | https://api.vaultscope.de/api/openapi/storefront.js
 
 # Endpoint reference
 
-All 136 endpoints an API key can call. Each links to its headers, parameters, body and response. Paths are relative to `https://api.vaultscope.de/api/storefront`. The same information is machine-readable in the [OpenAPI specification](https://api.vaultscope.de/api/openapi/storefront.json), which you can import into Postman, Insomnia or a client generator.
+All 138 endpoints an API key can call. Each links to its headers, parameters, body and response. Paths are relative to `https://api.vaultscope.de/api/storefront`. The same information is machine-readable in the [OpenAPI specification](https://api.vaultscope.de/api/openapi/storefront.json), which you can import into Postman, Insomnia or a client generator.
 
 ## Request headers
 
@@ -167,6 +167,8 @@ No rate limit or `Retry-After` headers are sent. On `429`, back off yourself; se
 | [`GET /ocd/instances/{id}/stats`](reference-ocd.md#get-ocdinstancesidstats) | `ocd:read` | CPU, memory, storage and network use right now. |
 | [`POST /ocd/instances/{id}/update`](reference-ocd.md#post-ocdinstancesidupdate) | `ocd:manage` | Update to the latest version. Files in data/ and public/ are kept. |
 | [`GET /ocd/instances/{id}/usage`](reference-ocd.md#get-ocdinstancesidusage) | `ocd:read` | CPU, memory, storage and network use of the last day or week. |
+| [`GET /ocd/instances/{id}/variables`](reference-ocd.md#get-ocdinstancesidvariables) | `ocd:manage` | The variables you added to an app that runs your own code. Needs `ocd:manage`, because the values are included. |
+| [`PUT /ocd/instances/{id}/variables`](reference-ocd.md#put-ocdinstancesidvariables) | `ocd:manage` | Replace the variables you added. They apply after a restart. |
 | [`GET /ocd/instances/{id}/version`](reference-ocd.md#get-ocdinstancesidversion) | `ocd:read` | The installed version and whether a newer one is available. |
 | [`POST /ocd/migrate`](reference-ocd.md#post-ocdmigrate) | `ocd:manage` | Create a portable export bundle. |
 | [`GET /ocd/migrations`](reference-ocd.md#get-ocdmigrations) | `ocd:manage` | Your exports. |
