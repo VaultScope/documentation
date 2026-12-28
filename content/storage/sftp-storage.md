@@ -1,5 +1,5 @@
 ---
-related: ocd/databases, servers/dedicated, help/troubleshooting
+related: ocd/backups, servers/backups, account/ssh-keys
 ref: Your storage | https://vaultscope.de/dashboard/sftp
 ref: rclone SFTP documentation | https://rclone.org/sftp/
 ---
@@ -13,9 +13,9 @@ ref: rclone SFTP documentation | https://rclone.org/sftp/
 | Host | `sftp.vaultscope.de` |
 | Port | `2022` |
 | Protocol | SFTP |
-| Username and password | On your storage card under [Dashboard → SFTP](https://vaultscope.de/dashboard/sftp) |
+| Username and password | On the page of your [storage](https://vaultscope.de/dashboard/sftp), under **Connect** |
 
-Always set port 2022; clients default to 22 and then time out. Plain FTP and SCP are not offered. **Copy CLI** on the storage card copies a ready `sftp` command.
+Always set port 2022; clients default to 22 and then time out. Plain FTP and SCP are not offered. **Connect** also has ready commands for rclone, SSHFS and `sftp` with your user name filled in.
 
 ## Connect
 
@@ -46,16 +46,32 @@ fusermount -u ~/vaultscope   # unmount
 | Protocol | SFTP |
 | Host | `sftp.vaultscope.de` |
 | Port | `2022` |
-| User and password | From your storage card |
+| User and password | From **Connect** |
 :::
 
 FileZilla, WinSCP and Cyberduck work with the values above. rsync over SSH may not work because the server offers SFTP only; use rclone to sync.
 
 ## In the browser
 
-Sign in at [sftp.vaultscope.de/web/client](https://sftp.vaultscope.de/web/client) with the same username and password to upload, download, rename and delete files.
+Select **Open files** on the page of your storage, or sign in at [sftp.vaultscope.de/web/client](https://sftp.vaultscope.de/web/client) with the same username and password. There you upload, download, rename and delete files.
+
+## Share a file or folder
+
+1. Go to **Files** on the page of your storage and select the link button next to a file or folder.
+2. Choose when the link expires: after some days, or never.
+3. Create the link. It is copied and you can paste it anywhere.
+
+Anyone with the link can open the file without an account. Videos and images play right in chats such as Discord. A folder is downloaded as a ZIP file, including what you add later.
+
+The list below the files shows all links and how often each was opened. Delete a link to end access; the file stays.
+
+## Sign in without a password
+
+Add an [SSH key](../account/ssh-keys.md) under **Settings → SSH keys**. This is the better choice for scripts and nightly backups. If you use a new password instead, **Reset password** changes it at once and closes open connections.
 
 ## Automated backups
+
+For apps, game servers and Linux servers from us, you don't need a script: turn on [copies of app backups](../ocd/backups.md#keep-a-second-copy) or the [nightly server backup](../servers/backups.md#nightly-backup-to-your-storage). For any other machine, use rclone:
 
 ```bash
 rclone sync ./backups vaultscope:backups --progress   # copy
@@ -100,6 +116,6 @@ A backup you have never restored is a guess: restore one folder to a test direct
 
 ## FTHR preset
 
-FTHR uploads game clips automatically. On the storage card select **CONFIGURATIONS → FTHR** to copy a ready configuration.
+FTHR uploads game clips automatically. Under **Connect**, choose **FTHR** and select **Copy** to get ready settings.
 
 > The copied text contains your SFTP password in plain text. Paste it only into FTHR and clear your clipboard afterwards.
