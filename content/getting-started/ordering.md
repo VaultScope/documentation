@@ -1,6 +1,6 @@
 ---
 related: account/billing, account/policies, api/orders
-ref: Deploy Infrastructure | https://vaultscope.de/dashboard/new
+ref: New service | https://vaultscope.de/dashboard/new
 ref: Hosting terms | https://vaultscope.de/legal/hosting-terms
 ref: Cancellation policy | https://vaultscope.de/legal/cancellation
 ---
@@ -9,12 +9,14 @@ ref: Cancellation policy | https://vaultscope.de/legal/cancellation
 
 ## Place an order
 
-1. Open [Deploy Infrastructure](https://vaultscope.de/dashboard/new) ("Order New" or "Deploy" in the dashboard).
-2. Pick a category and a plan. A category without available plans shows nothing.
-3. Configure it: OCD asks for an app and its variables, dedicated servers for hardware options and a billing term, SFTP storage for a size.
-4. Check the summary: recurring price, one-time setup fee, VAT and total.
+1. Select [New service](https://vaultscope.de/dashboard/new) in the dashboard.
+2. Choose what you want to run: an app, a game server, a dedicated server or storage. Sizes that are too small for an app are not offered.
+3. Fill in the details, for example a name, the app's settings, hardware options or an operating system.
+4. Check the price, any one-time setup fee and VAT under **Your order**.
 5. Tick both boxes: you accept the Terms of Service, Hosting Terms and Cancellation Policy, and you ask for provisioning to start before the 14-day withdrawal period ends.
-6. Pay in the Stripe form. Orders totalling €0 skip payment.
+6. Select **Continue to payment** and pay. Nothing is charged if nothing is due today.
+
+Every service can be cancelled at the end of each period.
 
 ## Billing terms
 
@@ -28,9 +30,15 @@ ref: Cancellation policy | https://vaultscope.de/legal/cancellation
 
 Terms longer than monthly are offered only for configurable dedicated servers where enabled.
 
-## Promo codes and trials
+## Discount codes and trials
 
-Promo codes are checked before payment; an invalid code is rejected and no order is created. Trials show both the trial amount (often €0.00) and the regular price.
+Select **I have a discount code** and enter it. The new price is shown before you pay; an invalid code is rejected.
+
+Each account can have one free trial. The order page shows how long it lasts and what the plan costs afterwards. If you cancel before the trial ends, you pay nothing.
+
+## Questions after payment
+
+Some products need more details, for example how to partition the drives. The order page tells you beforehand what we will ask. After payment the service shows **Waiting for your reply**, and setup starts once you have answered. A choice that costs extra shows its price and is billed on a separate invoice.
 
 ## Partner offers
 
@@ -38,18 +46,21 @@ Ordering through a partner link (`vaultscope.de/ps/...`) applies the partner's c
 
 ## Track your order
 
-See **Dashboard → Orders**.
+A new order appears under **Services** straight away and shows its current step.
 
-| Status | Meaning |
+| You see | Meaning |
 |---|---|
-| Payment Received | We have your payment |
-| Provisioning | The service is being set up (dedicated servers: up to 7 business days) |
-| Hardware Setup and OS Install | Dedicated servers only |
-| Action Required | We need something from you |
-| Active / Ready | The service is yours to use |
-| Cancelled | The order will not be delivered |
+| Being set up | We are preparing the service. Apps, game servers and storage usually take a few minutes |
+| Ready within 7 business days | A dedicated server is being prepared |
+| Waiting for your reply | We need an answer from you |
+| Running | The service is yours to use |
+| The installation failed | Reinstall it under **Settings**, or contact support |
 
-When it is Active, the service appears in its dashboard section and the invoice under **Billing**.
+We also email you when it is ready. The invoice is under **Billing**.
+
+## Take over a service
+
+If somebody hands a service over to you, enter their code under **New service**. See [Hand over a service](../account/sharing.md#hand-over-a-service).
 
 ## Ordering with the API or an assistant
 

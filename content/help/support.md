@@ -9,13 +9,16 @@ ref: Contact | https://vaultscope.de/company/contact
 
 ## Open a ticket
 
-1. Open [Dashboard → Support](https://vaultscope.de/dashboard/support) and select **Open Ticket**.
-2. Choose **Technical Support** (also for billing and network questions) and the affected service. Describe what you expected and what happened, with error messages and times.
-3. Attach screenshots if useful: PNG, JPEG or WebP, up to 10 MB each.
+1. Open [Support](https://vaultscope.de/dashboard/support) and select **New ticket**. The page shows whether one of your services has a known problem.
+2. Choose the service it is about. Describe what you did, what happened and what the error says, with times.
+3. Attach files if useful: pictures (PNG, JPEG, WebP), text files such as `.log`, `.txt` or `.conf`, and ZIP archives, up to 10 MB each.
+4. Choose how urgent it is and select **Send**.
 
-## Priority
+We reply in the ticket and by email. Remove passwords from logs before you attach them.
 
-| Priority | Use for | API value |
+## Urgency
+
+| Urgency | Use for | API value |
 |---|---|---|
 | Low | Questions and requests with no impact | `low` |
 | Normal | Something is degraded but works | `normal` |
@@ -24,7 +27,22 @@ ref: Contact | https://vaultscope.de/company/contact
 
 ## Status
 
-Open → In Progress → Waiting Customer (we need your reply) → Closed. You cannot reply to a closed ticket; open a new one and mention the old number.
+| You see | Meaning |
+|---|---|
+| We'll get back to you | It is our turn |
+| Answered | We have replied |
+| Waiting for your reply | We need something from you |
+| Closed | Solved. A reply opens it again |
+
+Select **Mark as solved** when it is done.
+
+## Offers in a ticket
+
+If we offer extra work, the offer appears in the ticket with its price. Accept it with **Order with obligation to pay**, or decline it. An accepted offer creates an invoice under [Billing](../account/billing.md), due in 14 days. Nothing is charged automatically.
+
+## Ask other customers
+
+For questions that are not about your account, try the [forum](forum.md) or the [knowledge base](https://kb.vaultscope.de).
 
 ## Outages
 

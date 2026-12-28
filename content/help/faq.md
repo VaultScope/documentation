@@ -18,7 +18,7 @@ Use **Forgot password?** on the [sign-in page](../account/account-and-security.m
 
 ### Can I download my data or delete my account?
 
-Yes, both under [Privacy and data](../account/account-and-security.md#export-your-data).
+Yes, both under [Account → Details](../account/account-and-security.md#export-your-data).
 
 ## Orders and payment
 
@@ -32,17 +32,17 @@ No. API keys cannot pay. Paid orders wait for you to open a [checkout link](../a
 
 ### How do I cancel?
 
-On the service page, choose [Cancel at Period End](../account/billing.md#cancelling-a-service).
+On the page of the service, under [Settings → Cancel service](../account/billing.md#cancelling-a-service).
 
 ### What happens if I pay late?
 
-Reminders first; more than 7 days overdue [suspends the service](../account/billing.md#due-dates-and-suspension).
+Reminders first; more than 7 days overdue [pauses the service](../account/billing.md#due-dates-and-suspension).
 
 ## Apps and servers
 
 ### Can I leave with my apps?
 
-Yes. Every OCD app can be [exported](../ocd/export.md) as Docker Compose. Back up the data separately.
+Yes. One command [moves them to your own server](../ocd/export.md), including their data.
 
 ### Can I run my own Compose file on VaultScope's servers?
 
@@ -54,4 +54,12 @@ Not yet. See [Cloud VPS](../servers/cloud-vps.md).
 
 ### Do you make backups for me?
 
-Plan your own. [SFTP storage](../storage/sftp-storage.md#automated-backups) works well as a target.
+Apps and game servers have [backup slots included](../ocd/backups.md); you turn on the nightly backup. For servers, there is a [ready-made nightly backup](../servers/backups.md) to SFTP storage.
+
+### Can a friend manage my game server with me?
+
+Yes. [Invite them](../account/sharing.md#invite-someone) under **Settings → Shared access**. They use their own account.
+
+### Can I give a service to somebody else?
+
+Yes, with a [transfer code](../account/sharing.md#hand-over-a-service).
