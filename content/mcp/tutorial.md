@@ -37,7 +37,9 @@ Needs `services:read` and `ocd:read`.
 
 Needs `ocd:manage` and `services:power`.
 
-> Set TZ to Europe/Berlin on Uptime Kuma and restart it.
+> Set the entry file of my Node.js app to server.js and restart it.
+
+This works for apps that have settings; Uptime Kuma is configured in the app itself.
 
 The assistant has to ask for confirmation before it saves variables. Read what it proposes, then approve.
 

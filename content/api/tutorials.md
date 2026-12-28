@@ -35,12 +35,12 @@ curl -s -X POST "$API/services/SERVICE_ID/restart" -H "$AUTH"
 
 ## Change variables and restart
 
-Needs `ocd:manage` and `services:power`. `env` replaces the stored set, so send **every** variable you want to keep.
+Needs `ocd:manage` and `services:power`. `env` replaces the stored set, so send **every** variable you want to keep. Only variables the app has are accepted; `GET /ocd/apps/{slug}` lists them.
 
 ```bash
 curl -s -X PUT "$API/ocd/instances/SERVICE_ID/env" -H "$AUTH" \
   -H "Content-Type: application/json" \
-  -d '{ "env": { "TZ": "Europe/Berlin", "ADMIN_EMAIL": "admin@example.com" } }'
+  -d '{ "env": { "MAIN_FILE": "server.js" } }'
 
 curl -s -X POST "$API/services/SERVICE_ID/restart" -H "$AUTH"
 ```

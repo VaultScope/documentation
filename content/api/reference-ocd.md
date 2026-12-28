@@ -482,7 +482,7 @@ Permission: `ocd:manage`.
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `custom_compose_yaml` | string | no |  |
-| `env` | object | yes | Variable name to value, at most 64. Replaces the whole set |
+| `env` | object | yes | Variable name to value, at most 64. Only variables the app has. Replaces the whole set |
 | `ocd_template_slug` | string | no |  |
 
 **Request**
@@ -491,7 +491,7 @@ Permission: `ocd:manage`.
 curl -s -X PUT "https://api.vaultscope.de/api/storefront/ocd/instances/ID/env" \
   -H "Authorization: Bearer $VAULTSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"env":{"TZ":"Europe/Berlin"}}'
+  -d '{"env":{"MAIN_FILE":"server.js"}}'
 ```
 
 **Response** `200` (example values)

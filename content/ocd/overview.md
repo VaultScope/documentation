@@ -52,7 +52,7 @@ The app appears under **Services** and runs after a few minutes. Only catalog ap
 
 **Import .env** fills in the values from a `.env` file; it is read in your browser only. **Export .env** saves the current values without secrets. Secrets that are set are not shown; enter a new value to change one.
 
-The dashboard shows the settings an app offers. The API also accepts variables of your own, up to 64 per app.
+Only the settings an app offers can be changed. Variables of your own are not accepted. If you run your own code, put them in a `.env` file under **Files** and load it in your code.
 
 ### Reserved variable names
 
