@@ -7,7 +7,7 @@ ref: OpenAPI specification | https://api.vaultscope.de/api/openapi/storefront.js
 
 # OCD apps endpoints
 
-Instances, variables, logs, databases, groups, servers and export. Paths are relative to `https://api.vaultscope.de/api/storefront`.
+Instances, variables, logs, usage, databases, groups, servers and export. Paths are relative to `https://api.vaultscope.de/api/storefront`.
 
 ## GET /ocd/export
 
@@ -38,6 +38,47 @@ curl -s "https://api.vaultscope.de/api/storefront/ocd/export" \
 ```
 
 **Response** `200`: JSON.
+
+## GET /ocd/glances
+
+CPU use of the last 24 hours and the main port of every app and game server.
+
+Permission: `ocd:read`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/ocd/glances" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+[
+  {
+    "cpu_limit_percent": 1,
+    "cpu_percent": [
+      1
+    ],
+    "measured_at": "2026-12-01T09:00:00Z",
+    "memory_bytes": 1,
+    "memory_limit_bytes": 1,
+    "port": 1,
+    "running": true,
+    "service_id": "0192f3a1-…",
+    "srv": "…",
+    "traffic_bytes": 1
+  }
+]
+```
 
 ## GET /ocd/groups
 
@@ -571,6 +612,133 @@ curl -s -X POST "https://api.vaultscope.de/api/storefront/ocd/instances/ID/reins
 
 **Response** `200`: JSON.
 
+## GET /ocd/instances/{id}/startup
+
+The runtime version of an app and the versions it can switch to.
+
+Permission: `ocd:read`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | UUID | yes |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/ocd/instances/ID/startup" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "choices": [
+    {
+      "image": "…",
+      "name": "…"
+    }
+  ],
+  "command": "…",
+  "image": "…"
+}
+```
+
+## PUT /ocd/instances/{id}/startup
+
+Switch to another runtime version. A running app restarts.
+
+Permission: `ocd:manage`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Content-Type` | `application/json` | yes |
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | UUID | yes |
+
+**Body**
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `image` | string | yes | One of `choices`. |
+
+**Request**
+
+```bash
+curl -s -X PUT "https://api.vaultscope.de/api/storefront/ocd/instances/ID/startup" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"image":"IMAGE"}'
+```
+
+**Response** `200`: JSON.
+
+Can also return `400`; see [errors](errors.md#status-codes).
+
+## GET /ocd/instances/{id}/stats
+
+CPU, memory, storage and network use right now.
+
+Permission: `ocd:read`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | UUID | yes |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/ocd/instances/ID/stats" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "live": {
+    "cpu_limit_percent": 1,
+    "cpu_percent": 1,
+    "disk_bytes": 1,
+    "disk_limit_bytes": 1,
+    "measured_at": "2026-12-01T09:00:00Z",
+    "memory_bytes": 1,
+    "memory_limit_bytes": 1,
+    "network_rx_bytes": 1,
+    "network_tx_bytes": 1,
+    "state": "…",
+    "uptime_seconds": 1
+  },
+  "unavailable": "…"
+}
+```
+
 ## POST /ocd/instances/{id}/update
 
 Update to the latest version. Files in data/ and public/ are kept.
@@ -608,6 +776,53 @@ curl -s -X POST "https://api.vaultscope.de/api/storefront/ocd/instances/ID/updat
 
 **Response** `200`: JSON.
 
+## GET /ocd/instances/{id}/usage
+
+CPU, memory, storage and network use of the last day or week.
+
+Permission: `ocd:read`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | UUID | yes |
+| `range` | query | string | no |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/ocd/instances/ID/usage" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "points": [
+    {
+      "at": "2026-12-01T09:00:00Z",
+      "cpu_percent": 1,
+      "disk_bytes": 1,
+      "memory_bytes": 1,
+      "network_rx_bytes": 1,
+      "network_seconds": 1,
+      "network_tx_bytes": 1
+    }
+  ],
+  "range": "day",
+  "step_seconds": 1
+}
+```
+
 ## GET /ocd/instances/{id}/version
 
 The installed version and whether a newer one is available.
@@ -642,7 +857,8 @@ curl -s "https://api.vaultscope.de/api/storefront/ocd/instances/ID/version" \
   "kind": "…",
   "latest": "…",
   "note": "…",
-  "update_available": true
+  "update_available": true,
+  "update_by": "reinstall"
 }
 ```
 

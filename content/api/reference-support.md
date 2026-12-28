@@ -33,21 +33,7 @@ curl -s "https://api.vaultscope.de/api/storefront/tickets" \
 
 ```json
 [
-  {
-    "assignee_id": "0192f3a1-…",
-    "category": "support",
-    "created_at": "2026-12-01T09:00:00Z",
-    "customer_id": "0192f3a1-…",
-    "id": "0192f3a1-…",
-    "ip": "…",
-    "mailbox": "…",
-    "priority": "low",
-    "related_service_id": "0192f3a1-…",
-    "status": "open",
-    "subject": "…",
-    "ticket_number": "…",
-    "updated_at": "2026-12-01T09:00:00Z"
-  }
+  {}
 ]
 ```
 
@@ -147,6 +133,22 @@ curl -s "https://api.vaultscope.de/api/storefront/tickets/ID" \
       "ticket_id": "0192f3a1-…"
     }
   ],
+  "offers": [
+    {
+      "decided_at": "2026-12-01T09:00:00Z",
+      "id": "0192f3a1-…",
+      "invoice_id": "0192f3a1-…",
+      "message_id": "0192f3a1-…",
+      "net": "…",
+      "state": "…",
+      "tax": "…",
+      "tax_rate": "…",
+      "ticket_id": "0192f3a1-…",
+      "title": "…",
+      "total": "5.99",
+      "valid_until": "2026-12-01T09:00:00Z"
+    }
+  ],
   "related_service": {},
   "ticket": {
     "assignee_id": "0192f3a1-…",
@@ -170,7 +172,7 @@ Can also return `404`; see [errors](errors.md#status-codes).
 
 ## POST /tickets/{id}/attachments
 
-Upload an image to a ticket.
+Upload an image, text file or ZIP archive to a ticket.
 
 Permission: `tickets:write`.
 
@@ -192,7 +194,7 @@ Permission: `tickets:write`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `file` | file | yes | PNG, JPEG or WebP image, up to 10 MB |
+| `file` | file | yes | PNG, JPEG or WebP image, text file (such as LOG, TXT or CONF) or ZIP archive, up to 10 MB |
 
 **Request**
 
@@ -215,6 +217,54 @@ curl -s -X POST "https://api.vaultscope.de/api/storefront/tickets/ID/attachments
 ```
 
 Can also return `400`, `404`; see [errors](errors.md#status-codes).
+
+## POST /tickets/{id}/close
+
+Close a ticket. A reply opens it again.
+
+Permission: `tickets:write`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | UUID | yes |
+
+**Request**
+
+```bash
+curl -s -X POST "https://api.vaultscope.de/api/storefront/tickets/ID/close" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "assignee_id": "0192f3a1-…",
+  "category": "support",
+  "created_at": "2026-12-01T09:00:00Z",
+  "customer_id": "0192f3a1-…",
+  "id": "0192f3a1-…",
+  "ip": "…",
+  "mailbox": "…",
+  "priority": "low",
+  "related_service_id": "0192f3a1-…",
+  "status": "open",
+  "subject": "…",
+  "ticket_number": "…",
+  "updated_at": "2026-12-01T09:00:00Z"
+}
+```
+
+Can also return `404`; see [errors](errors.md#status-codes).
 
 ## POST /tickets/{id}/messages
 
@@ -265,4 +315,4 @@ curl -s -X POST "https://api.vaultscope.de/api/storefront/tickets/ID/messages" \
 }
 ```
 
-Can also return `404`; see [errors](errors.md#status-codes).
+Can also return `400`, `404`; see [errors](errors.md#status-codes).

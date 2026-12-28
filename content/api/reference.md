@@ -7,7 +7,7 @@ ref: OpenAPI specification | https://api.vaultscope.de/api/openapi/storefront.js
 
 # Endpoint reference
 
-All 75 endpoints an API key can call. Each links to its headers, parameters, body and response. Paths are relative to `https://api.vaultscope.de/api/storefront`. The same information is machine-readable in the [OpenAPI specification](https://api.vaultscope.de/api/openapi/storefront.json), which you can import into Postman, Insomnia or a client generator.
+All 136 endpoints an API key can call. Each links to its headers, parameters, body and response. Paths are relative to `https://api.vaultscope.de/api/storefront`. The same information is machine-readable in the [OpenAPI specification](https://api.vaultscope.de/api/openapi/storefront.json), which you can import into Postman, Insomnia or a client generator.
 
 ## Request headers
 
@@ -36,9 +36,12 @@ No rate limit or `Retry-After` headers are sent. On `429`, back off yourself; se
 | [`GET /activity`](reference-account.md#get-activity) | `account:read` | The activity log. |
 | [`GET /api-keys`](reference-account.md#get-api-keys) | `account:read` | Your API keys, without their secrets. |
 | [`GET /api-keys/self`](reference-account.md#get-api-keysself) | any key | The calling key: its permissions, channels and expiry. Use it to test a key. |
+| [`GET /notices`](reference-account.md#get-notices) | `account:read` | Announcements that currently apply to your account. |
+| [`GET /notices/services`](reference-account.md#get-noticesservices) | `account:read` | Services with maintenance or an outage right now. |
 | [`GET /profile`](reference-account.md#get-profile) | `account:read` | Your profile. |
 | [`GET /profile/billing-emails`](reference-account.md#get-profilebilling-emails) | `account:read` | The extra addresses that receive invoices. |
 | [`GET /profile/passkeys`](reference-account.md#get-profilepasskeys) | `account:read` | Your passkeys. |
+| [`GET /ssh-keys`](reference-account.md#get-ssh-keys) | `account:read` | The SSH keys saved in your account. |
 
 ## Catalog
 
@@ -50,12 +53,47 @@ No rate limit or `Retry-After` headers are sent. On `429`, back off yourself; se
 | [`GET /catalog`](reference-catalog.md#get-catalog) | none, no key needed | Orderable products and their prices. |
 | [`GET /config`](reference-catalog.md#get-config) | none, no key needed | Public settings, such as the tax rule. |
 | [`GET /dedicated/products/{id}/options`](reference-catalog.md#get-dedicatedproductsidoptions) | any key | The hardware options of a dedicated product. |
+| [`GET /forum`](reference-catalog.md#get-forum) | none, no key needed | The forum categories. |
+| [`GET /forum/threads`](reference-catalog.md#get-forumthreads) | none, no key needed | Forum discussions. Filter by category or search text. |
+| [`GET /forum/threads/{slug}`](reference-catalog.md#get-forumthreadsslug) | none, no key needed | One forum discussion with its posts. |
 | [`GET /ocd/apps`](reference-catalog.md#get-ocdapps) | none, no key needed | The OCD app catalog. |
 | [`GET /ocd/apps/{slug}`](reference-catalog.md#get-ocdappsslug) | none, no key needed | One app with its variables and minimum plan. |
 | [`GET /ocd/games`](reference-catalog.md#get-ocdgames) | none, no key needed | Game server types and their minimum specs. |
 | [`GET /options`](reference-catalog.md#get-options) | any key | Operating system images and order form fields. |
+| [`GET /orders/form/{product_id}`](reference-catalog.md#get-ordersformproductid) | any key | What a product asks for besides its plan, with the net price of every choice. |
 | [`GET /partners/{slug}`](reference-catalog.md#get-partnersslug) | none, no key needed | A partner and its offer. |
 | [`GET /ps/{slug}`](reference-catalog.md#get-psslug) | none, no key needed | A partner offer by its short link. |
+
+## VPS and dedicated servers
+
+| Endpoint | Permission | Description |
+|---|---|---|
+| [`GET /firewalls`](reference-servers.md#get-firewalls) | `services:read` | Your firewalls and the servers they protect. |
+| [`POST /firewalls`](reference-servers.md#post-firewalls) | `services:manage` | Create a firewall. It protects nothing until you attach it to a server. |
+| [`PUT /firewalls/{id}`](reference-servers.md#put-firewallsid) | `services:manage` | Change a firewall. The change applies to every server that uses it. |
+| [`DELETE /firewalls/{id}`](reference-servers.md#delete-firewallsid) | `services:manage` | Delete a firewall that no server uses. |
+| [`GET /services/{id}/server`](reference-servers.md#get-servicesidserver) | `services:read` | A VPS or dedicated server: its state, addresses and available actions. |
+| [`GET /services/{id}/server-backup`](reference-servers.md#get-servicesidserver-backup) | `services:read` | Whether a server backs itself up to an SFTP storage, and when it last did. |
+| [`PUT /services/{id}/server/firewall`](reference-servers.md#put-servicesidserverfirewall) | `services:manage` | Attach a firewall to a server, or remove it. |
+| [`GET /services/{id}/server/images`](reference-servers.md#get-servicesidserverimages) | `services:read` | The systems a server can be installed with, and the available ISO images. |
+| [`PUT /services/{id}/server/iso`](reference-servers.md#put-servicesidserveriso) | `services:manage` | Mount an ISO image on a VPS, or eject it. The server boots from it at the next restart. |
+| [`PUT /services/{id}/server/reverse-dns`](reference-servers.md#put-servicesidserverreverse-dns) | `services:manage` | Set the reverse DNS name of an address. |
+| [`GET /services/{id}/server/snapshots`](reference-servers.md#get-servicesidserversnapshots) | `services:read` | The snapshots of a VPS. |
+| [`POST /services/{id}/server/snapshots`](reference-servers.md#post-servicesidserversnapshots) | `services:manage` | Create a snapshot of the drive of a VPS. The server keeps running. |
+| [`DELETE /services/{id}/server/snapshots/{snapshot}`](reference-servers.md#delete-servicesidserversnapshotssnapshot) | `services:manage` | Delete a snapshot. |
+| [`POST /services/{id}/server/snapshots/{snapshot}/restore`](reference-servers.md#post-servicesidserversnapshotssnapshotrestore) | `services:manage` | Restore a VPS to a snapshot. Everything that changed since is lost. |
+| [`GET /services/{id}/server/traffic`](reference-servers.md#get-servicesidservertraffic) | `services:read` | What a dedicated server sent and received, day by day. |
+| [`GET /services/{id}/server/usage`](reference-servers.md#get-servicesidserverusage) | `services:read` | CPU, disk and network use of a VPS. Memory use is visible only inside the server. |
+
+## SFTP storage
+
+| Endpoint | Permission | Description |
+|---|---|---|
+| [`GET /services/{id}/storage`](reference-storage.md#get-servicesidstorage) | `services:read` | How full a storage is, how to connect, and the SSH keys that open it. |
+| [`GET /services/{id}/storage/files`](reference-storage.md#get-servicesidstoragefiles) | `services:manage` | The contents of one folder, folders first. |
+| [`GET /services/{id}/storage/shares`](reference-storage.md#get-servicesidstorageshares) | `services:manage` | The public links of a storage. Expired links stay listed for 30 days. |
+| [`POST /services/{id}/storage/shares`](reference-storage.md#post-servicesidstorageshares) | `services:manage` | Create a public link to a file or folder. Anyone with the link can open it without an account. |
+| [`DELETE /services/{id}/storage/shares/{share}`](reference-storage.md#delete-servicesidstoragesharesshare) | `services:manage` | Delete a public link. The file stays. |
 
 ## Services
 
@@ -68,17 +106,49 @@ No rate limit or `Retry-After` headers are sent. On `429`, back off yourself; se
 | [`POST /services/{id}/cancel`](reference-services.md#post-servicesidcancel) | `services:manage` | Cancel a service. Suspended services cannot be cancelled this way. |
 | [`POST /services/{id}/kill`](reference-services.md#post-servicesidkill) | `services:power` | Force a service to stop. Unsaved data can be lost. |
 | [`GET /services/{id}/ports`](reference-services.md#get-servicesidports) | `services:read` | The ports of a game server or OCD app. |
-| [`POST /services/{id}/reinstall`](reference-services.md#post-servicesidreinstall) | `services:manage` | Reinstall the operating system of a running dedicated server. Erases all data. |
+| [`POST /services/{id}/reinstall`](reference-services.md#post-servicesidreinstall) | `services:manage` | Reinstall the operating system of a VPS or dedicated server. Erases all data. |
 | [`POST /services/{id}/restart`](reference-services.md#post-servicesidrestart) | `services:power` | Restart a service. The action is queued. |
 | [`POST /services/{id}/start`](reference-services.md#post-servicesidstart) | `services:power` | Start a service. The action is queued. |
 | [`POST /services/{id}/stop`](reference-services.md#post-servicesidstop) | `services:power` | Stop a service gracefully. The action is queued. |
 | [`POST /services/{id}/uncancel`](reference-services.md#post-servicesiduncancel) | `services:manage` | Revoke a cancellation at period end. |
+
+## App files, backups and schedules
+
+| Endpoint | Permission | Description |
+|---|---|---|
+| [`GET /ocd/instances/{id}/auto-update`](reference-app-data.md#get-ocdinstancesidauto-update) | `ocd:read` | Whether an app updates itself, when, and how the last update went. |
+| [`PUT /ocd/instances/{id}/auto-update`](reference-app-data.md#put-ocdinstancesidauto-update) | `ocd:manage` | Turn on automatic updates. A backup is made before each one. |
+| [`DELETE /ocd/instances/{id}/auto-update`](reference-app-data.md#delete-ocdinstancesidauto-update) | `ocd:manage` | Turn off automatic updates. An update in progress is completed. |
+| [`GET /ocd/instances/{id}/backups`](reference-app-data.md#get-ocdinstancesidbackups) | `ocd:read` | The backups of an app or game server. |
+| [`POST /ocd/instances/{id}/backups`](reference-app-data.md#post-ocdinstancesidbackups) | `ocd:manage` | Create a backup of all files. The service keeps running. |
+| [`DELETE /ocd/instances/{id}/backups/{backup}`](reference-app-data.md#delete-ocdinstancesidbackupsbackup) | `ocd:manage` | Delete a backup. |
+| [`POST /ocd/instances/{id}/backups/{backup}/copy`](reference-app-data.md#post-ocdinstancesidbackupsbackupcopy) | `ocd:manage` | Copy a finished backup to an SFTP storage. The backup list shows when it is done. |
+| [`POST /ocd/instances/{id}/backups/{backup}/download-link`](reference-app-data.md#post-ocdinstancesidbackupsbackupdownload-link) | `ocd:manage` | A temporary address to download a finished backup from. |
+| [`POST /ocd/instances/{id}/backups/{backup}/restore`](reference-app-data.md#post-ocdinstancesidbackupsbackuprestore) | `ocd:manage` | Restore a backup. The service stops, and starts again if it was running. |
+| [`PUT /ocd/instances/{id}/backups/daily`](reference-app-data.md#put-ocdinstancesidbackupsdaily) | `ocd:manage` | Turn the nightly backup on or off. Existing backups stay. |
+| [`PUT /ocd/instances/{id}/backups/storage`](reference-app-data.md#put-ocdinstancesidbackupsstorage) | `ocd:manage` | Copy every new backup to an SFTP storage, or stop doing so. |
+| [`POST /ocd/instances/{id}/command`](reference-app-data.md#post-ocdinstancesidcommand) | `ocd:manage` | Send a line to the console of a running service. The answer appears in the log. |
+| [`GET /ocd/instances/{id}/files`](reference-app-data.md#get-ocdinstancesidfiles) | `ocd:manage` | The contents of a folder. |
+| [`POST /ocd/instances/{id}/files/compress`](reference-app-data.md#post-ocdinstancesidfilescompress) | `ocd:manage` | Pack files and folders into an archive in the same folder. |
+| [`GET /ocd/instances/{id}/files/content`](reference-app-data.md#get-ocdinstancesidfilescontent) | `ocd:manage` | The text of a file, up to 1 MiB. |
+| [`PUT /ocd/instances/{id}/files/content`](reference-app-data.md#put-ocdinstancesidfilescontent) | `ocd:manage` | Save or upload a file of up to 20 MiB. The body is the raw content. |
+| [`POST /ocd/instances/{id}/files/delete`](reference-app-data.md#post-ocdinstancesidfilesdelete) | `ocd:manage` | Delete files and folders permanently. |
+| [`POST /ocd/instances/{id}/files/download-link`](reference-app-data.md#post-ocdinstancesidfilesdownload-link) | `ocd:manage` | A temporary address to download a file from. |
+| [`POST /ocd/instances/{id}/files/extract`](reference-app-data.md#post-ocdinstancesidfilesextract) | `ocd:manage` | Extract an archive into its folder. Files with the same name are replaced. |
+| [`POST /ocd/instances/{id}/files/folder`](reference-app-data.md#post-ocdinstancesidfilesfolder) | `ocd:manage` | Create a folder. |
+| [`POST /ocd/instances/{id}/files/rename`](reference-app-data.md#post-ocdinstancesidfilesrename) | `ocd:manage` | Rename a file or folder. |
+| [`GET /ocd/instances/{id}/schedules`](reference-app-data.md#get-ocdinstancesidschedules) | `ocd:manage` | The schedules of an app or game server, without the nightly backup. |
+| [`POST /ocd/instances/{id}/schedules`](reference-app-data.md#post-ocdinstancesidschedules) | `ocd:manage` | Create a schedule. |
+| [`PUT /ocd/instances/{id}/schedules/{schedule}`](reference-app-data.md#put-ocdinstancesidschedulesschedule) | `ocd:manage` | Change a schedule. Its ID can change, so use the one in the response. |
+| [`DELETE /ocd/instances/{id}/schedules/{schedule}`](reference-app-data.md#delete-ocdinstancesidschedulesschedule) | `ocd:manage` | Delete a schedule. |
+| [`POST /ocd/instances/{id}/schedules/{schedule}/run`](reference-app-data.md#post-ocdinstancesidschedulesschedulerun) | `ocd:manage` | Run a schedule once, now. Works for disabled schedules, too. |
 
 ## OCD apps
 
 | Endpoint | Permission | Description |
 |---|---|---|
 | [`GET /ocd/export`](reference-ocd.md#get-ocdexport) | `ocd:manage` | Download the export bundle. |
+| [`GET /ocd/glances`](reference-ocd.md#get-ocdglances) | `ocd:read` | CPU use of the last 24 hours and the main port of every app and game server. |
 | [`GET /ocd/groups`](reference-ocd.md#get-ocdgroups) | `ocd:read` | Your groups and the services in them. |
 | [`POST /ocd/groups`](reference-ocd.md#post-ocdgroups) | `ocd:manage` | Create a group. |
 | [`PUT /ocd/groups/{id}`](reference-ocd.md#put-ocdgroupsid) | `ocd:manage` | Change a group. |
@@ -92,7 +162,11 @@ No rate limit or `Retry-After` headers are sent. On `429`, back off yourself; se
 | [`GET /ocd/instances/{id}/logs`](reference-ocd.md#get-ocdinstancesidlogs) | `ocd:read` | Recent container logs. |
 | [`GET /ocd/instances/{id}/pelican`](reference-ocd.md#get-ocdinstancesidpelican) | `ocd:read` | Panel server details, panel link and port allocations. |
 | [`POST /ocd/instances/{id}/reinstall`](reference-ocd.md#post-ocdinstancesidreinstall) | `ocd:manage` | Reinstall the app container. |
+| [`GET /ocd/instances/{id}/startup`](reference-ocd.md#get-ocdinstancesidstartup) | `ocd:read` | The runtime version of an app and the versions it can switch to. |
+| [`PUT /ocd/instances/{id}/startup`](reference-ocd.md#put-ocdinstancesidstartup) | `ocd:manage` | Switch to another runtime version. A running app restarts. |
+| [`GET /ocd/instances/{id}/stats`](reference-ocd.md#get-ocdinstancesidstats) | `ocd:read` | CPU, memory, storage and network use right now. |
 | [`POST /ocd/instances/{id}/update`](reference-ocd.md#post-ocdinstancesidupdate) | `ocd:manage` | Update to the latest version. Files in data/ and public/ are kept. |
+| [`GET /ocd/instances/{id}/usage`](reference-ocd.md#get-ocdinstancesidusage) | `ocd:read` | CPU, memory, storage and network use of the last day or week. |
 | [`GET /ocd/instances/{id}/version`](reference-ocd.md#get-ocdinstancesidversion) | `ocd:read` | The installed version and whether a newer one is available. |
 | [`POST /ocd/migrate`](reference-ocd.md#post-ocdmigrate) | `ocd:manage` | Create a portable export bundle. |
 | [`GET /ocd/migrations`](reference-ocd.md#get-ocdmigrations) | `ocd:manage` | Your exports. |
@@ -110,6 +184,7 @@ No rate limit or `Retry-After` headers are sent. On `429`, back off yourself; se
 | [`GET /ocd/domains`](reference-domains.md#get-ocddomains) | `ocd:read` | Your domains and the Domain Add-On status. |
 | [`POST /ocd/domains`](reference-domains.md#post-ocddomains) | `ocd:manage` | Add a domain to an app. |
 | [`DELETE /ocd/domains/{domain_id}`](reference-domains.md#delete-ocddomainsdomainid) | `ocd:manage` | Remove a domain. |
+| [`GET /ocd/domains/{domain_id}/check`](reference-domains.md#get-ocddomainsdomainidcheck) | `ocd:read` | The DNS records and the certificate of a domain as they are right now. |
 | [`POST /ocd/domains/{domain_id}/primary`](reference-domains.md#post-ocddomainsdomainidprimary) | `ocd:manage` | Make a domain the primary address of its app. |
 | [`POST /ocd/domains/{domain_id}/verify`](reference-domains.md#post-ocddomainsdomainidverify) | `ocd:manage` | Check the DNS records and activate the domain. |
 | [`POST /ocd/domains/addon`](reference-domains.md#post-ocddomainsaddon) | `billing:pay` | Activate the Domain Add-On. |
@@ -136,7 +211,8 @@ No rate limit or `Retry-After` headers are sent. On `429`, back off yourself; se
 | [`GET /tickets`](reference-support.md#get-tickets) | `tickets:read` | Your tickets. |
 | [`POST /tickets`](reference-support.md#post-tickets) | `tickets:write` | Open a ticket. |
 | [`GET /tickets/{id}`](reference-support.md#get-ticketsid) | `tickets:read` | A ticket with its messages. |
-| [`POST /tickets/{id}/attachments`](reference-support.md#post-ticketsidattachments) | `tickets:write` | Upload an image to a ticket. |
+| [`POST /tickets/{id}/attachments`](reference-support.md#post-ticketsidattachments) | `tickets:write` | Upload an image, text file or ZIP archive to a ticket. |
+| [`POST /tickets/{id}/close`](reference-support.md#post-ticketsidclose) | `tickets:write` | Close a ticket. A reply opens it again. |
 | [`POST /tickets/{id}/messages`](reference-support.md#post-ticketsidmessages) | `tickets:write` | Reply to a ticket. |
 
 ## Browser login only

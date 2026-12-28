@@ -130,6 +130,54 @@ curl -s -X DELETE "https://api.vaultscope.de/api/storefront/ocd/domains/DOMAIN_I
 }
 ```
 
+## GET /ocd/domains/{domain_id}/check
+
+The DNS records and the certificate of a domain as they are right now.
+
+Permission: `ocd:read`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `domain_id` | path | UUID | yes |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/ocd/domains/DOMAIN_ID/check" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "certificate": {
+    "issuer": "…",
+    "valid_until": "2026-12-01T09:00:00Z"
+  },
+  "records": [
+    {
+      "expected": [],
+      "found": [],
+      "name": "…",
+      "ok": true,
+      "type": "…"
+    }
+  ]
+}
+```
+
+Can also return `404`; see [errors](errors.md#status-codes).
+
 ## POST /ocd/domains/{domain_id}/primary
 
 Make a domain the primary address of its app.

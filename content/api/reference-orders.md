@@ -115,7 +115,9 @@ curl -s -X POST "https://api.vaultscope.de/api/storefront/dedicated/products/ID/
       "addon_id": 1,
       "group_id": 1,
       "group_name": "…",
+      "group_name_de": "…",
       "label": "…",
+      "label_de": "…",
       "recurring": "…",
       "setup_fee": "5.99"
     }
@@ -376,6 +378,7 @@ Permission: `orders:create` or `orders:ocd`.
 | `partner_slug` | string | no | Applies a partner campaign |
 | `product_id` | UUID | yes | From GET /catalog |
 | `promo_code` | string | no | Promo code |
+| `script_id` | UUID | no | A saved start script that a new VPS runs on its first boot |
 
 **Request**
 

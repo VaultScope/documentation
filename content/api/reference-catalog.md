@@ -198,6 +198,7 @@ curl -s "https://api.vaultscope.de/api/storefront/config"
 ```json
 {
   "custom_domain": "…",
+  "mcp_sign_in": true,
   "small_business_exempt": true,
   "stripe_public_key": "…",
   "tax_mode": "…",
@@ -250,8 +251,12 @@ curl -s "https://api.vaultscope.de/api/storefront/dedicated/products/ID/options"
   "default_config_options": {},
   "groups": [
     {
+      "advanced": true,
       "description": "…",
+      "description_de": "…",
       "group_id": 1,
+      "help": "…",
+      "help_de": "…",
       "options": [],
       "required": true,
       "sort_order": 1
@@ -268,6 +273,166 @@ curl -s "https://api.vaultscope.de/api/storefront/dedicated/products/ID/options"
 ```
 
 Can also return `400`, `404`; see [errors](errors.md#status-codes).
+
+## GET /forum
+
+The forum categories.
+
+Permission: none, no key needed.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Accept` | `application/json` | no |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/forum"
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "categories": [
+    {
+      "category": "…",
+      "replies": 1,
+      "threads": 1
+    }
+  ],
+  "latest": [
+    {
+      "author": {},
+      "category": "…",
+      "created_at": "2026-12-01T09:00:00Z",
+      "last_activity_at": "2026-12-01T09:00:00Z",
+      "locked": true,
+      "replies": 1,
+      "slug": "…",
+      "solved": true,
+      "title": "…"
+    }
+  ]
+}
+```
+
+## GET /forum/threads
+
+Forum discussions. Filter by category or search text.
+
+Permission: none, no key needed.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `category` | query | string | no |
+| `q` | query | string | no |
+| `page` | query | integer | no |
+| `per_page` | query | integer | no |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/forum/threads"
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "items": [
+    {
+      "author": {},
+      "category": "…",
+      "created_at": "2026-12-01T09:00:00Z",
+      "last_activity_at": "2026-12-01T09:00:00Z",
+      "locked": true,
+      "replies": 1,
+      "slug": "…",
+      "solved": true,
+      "title": "…"
+    }
+  ],
+  "page": 1,
+  "pages": 1,
+  "total": 1
+}
+```
+
+Can also return `400`; see [errors](errors.md#status-codes).
+
+## GET /forum/threads/{slug}
+
+One forum discussion with its posts.
+
+Permission: none, no key needed.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `slug` | path | string | yes |
+| `page` | query | integer | no |
+| `post` | query | UUID | no |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/forum/threads/SLUG"
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "author": {
+    "team": true,
+    "username": "…"
+  },
+  "category": "…",
+  "created_at": "2026-12-01T09:00:00Z",
+  "last_activity_at": "2026-12-01T09:00:00Z",
+  "locked": true,
+  "mine": true,
+  "page": 1,
+  "pages": 1,
+  "people": 1,
+  "posts": [
+    {
+      "author": {},
+      "body": "…",
+      "created_at": "2026-12-01T09:00:00Z",
+      "edited_at": "2026-12-01T09:00:00Z",
+      "id": "0192f3a1-…",
+      "mine": true,
+      "opening": true,
+      "solution": true
+    }
+  ],
+  "replies": 1,
+  "slug": "…",
+  "solution_post_id": "0192f3a1-…",
+  "title": "…"
+}
+```
+
+Can also return `404`; see [errors](errors.md#status-codes).
 
 ## GET /ocd/apps
 
@@ -320,6 +485,7 @@ curl -s "https://api.vaultscope.de/api/storefront/ocd/apps"
     "min_disk_gb": 1,
     "min_ram_mb": 1,
     "name": "…",
+    "service_form_id": "0192f3a1-…",
     "slug": "…",
     "source_code_url": "…",
     "spdx_license": "…",
@@ -377,6 +543,7 @@ curl -s "https://api.vaultscope.de/api/storefront/ocd/apps/SLUG"
   "min_disk_gb": 1,
   "min_ram_mb": 1,
   "name": "…",
+  "service_form_id": "0192f3a1-…",
   "slug": "…",
   "source_code_url": "…",
   "spdx_license": "…",
@@ -430,6 +597,7 @@ curl -s "https://api.vaultscope.de/api/storefront/ocd/games"
     "min_disk_gb": 1,
     "min_ram_mb": 1,
     "name": "…",
+    "service_form_id": "0192f3a1-…",
     "slug": "…",
     "source_code_url": "…",
     "spdx_license": "…",
@@ -487,6 +655,66 @@ curl -s "https://api.vaultscope.de/api/storefront/options" \
   ]
 }
 ```
+
+## GET /orders/form/{product_id}
+
+What a product asks for besides its plan, with the net price of every choice.
+
+Permission: any key.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `product_id` | path | UUID | yes |
+| `billing_cycle` | query | string | no |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/orders/form/PRODUCT_ID" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+{
+  "fields": [
+    {
+      "advanced": true,
+      "after": true,
+      "choices": [],
+      "default": "…",
+      "group": 1,
+      "help": "…",
+      "help_de": "…",
+      "key": "…",
+      "label": "…",
+      "label_de": "…",
+      "max": 1,
+      "min": 1,
+      "off": "…",
+      "on": "…",
+      "once": "…",
+      "recurring": "…",
+      "required": true,
+      "type": "…",
+      "unchecked": true
+    }
+  ],
+  "trial_days": 1
+}
+```
+
+Can also return `404`; see [errors](errors.md#status-codes).
 
 ## GET /partners/{slug}
 

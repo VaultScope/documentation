@@ -7,7 +7,7 @@ ref: OpenAPI specification | https://api.vaultscope.de/api/openapi/storefront.js
 
 # Key and account endpoints
 
-The calling key, your profile and activity. Paths are relative to `https://api.vaultscope.de/api/storefront`.
+The calling key, your profile, notices, SSH keys and activity. Paths are relative to `https://api.vaultscope.de/api/storefront`.
 
 ## GET /activity
 
@@ -27,6 +27,11 @@ Permission: `account:read`.
 | Name | In | Type | Required |
 |---|---|---|---|
 | `search` | query | string | no |
+| `search_actions` | query | string | no |
+| `area` | query | string | no |
+| `service` | query | UUID | no |
+| `from` | query | string | no |
+| `to` | query | string | no |
 | `category` | query | string | no |
 | `action` | query | string | no |
 | `page` | query | integer | no |
@@ -46,6 +51,8 @@ curl -s "https://api.vaultscope.de/api/storefront/activity" \
 ```json
 {}
 ```
+
+Can also return `400`; see [errors](errors.md#status-codes).
 
 ## GET /api-keys
 
@@ -72,8 +79,18 @@ curl -s "https://api.vaultscope.de/api/storefront/api-keys" \
 ```json
 [
   {
+    "app": {
+      "described_by": "…",
+      "device": "…",
+      "kind": "…",
+      "user_name": "…"
+    },
+    "ask_first": true,
     "channels": [
       "…"
+    ],
+    "clients": [
+      {}
     ],
     "created_at": "2026-12-01T09:00:00Z",
     "expires_at": "2026-12-01T09:00:00Z",
@@ -81,6 +98,9 @@ curl -s "https://api.vaultscope.de/api/storefront/api-keys" \
     "key_prefix": "…",
     "last_used_at": "2026-12-01T09:00:00Z",
     "name": "…",
+    "only": [
+      {}
+    ],
     "scopes": [
       "…"
     ]
@@ -112,6 +132,7 @@ curl -s "https://api.vaultscope.de/api/storefront/api-keys/self" \
 
 ```json
 {
+  "ask_first": true,
   "auth_type": "…",
   "channels": [
     "…"
@@ -119,6 +140,9 @@ curl -s "https://api.vaultscope.de/api/storefront/api-keys/self" \
   "expires_at": "2026-12-01T09:00:00Z",
   "id": "0192f3a1-…",
   "name": "…",
+  "only_services": [
+    "0192f3a1-…"
+  ],
   "permissions": [
     "…"
   ],
@@ -130,6 +154,83 @@ curl -s "https://api.vaultscope.de/api/storefront/api-keys/self" \
   ],
   "via": "…"
 }
+```
+
+## GET /notices
+
+Announcements that currently apply to your account.
+
+Permission: `account:read`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/notices" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+[
+  {
+    "color": "…",
+    "current": true,
+    "ends_at": "2026-12-01T09:00:00Z",
+    "hidden": true,
+    "icon": "…",
+    "id": "0192f3a1-…",
+    "link": "…",
+    "link_de": "…",
+    "link_en": "…",
+    "starts_at": "2026-12-01T09:00:00Z",
+    "text_de": "…",
+    "text_en": "…",
+    "title_de": "…",
+    "title_en": "…"
+  }
+]
+```
+
+## GET /notices/services
+
+Services with maintenance or an outage right now.
+
+Permission: `account:read`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/notices/services" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+[
+  {
+    "down_since": "2026-12-01T09:00:00Z",
+    "notices": [
+      "0192f3a1-…"
+    ],
+    "service_id": "0192f3a1-…"
+  }
+]
 ```
 
 ## GET /profile
@@ -168,6 +269,7 @@ curl -s "https://api.vaultscope.de/api/storefront/profile" \
   "name": "…",
   "phone": "…",
   "postal_code": "…",
+  "recovery_codes_left": 1,
   "two_factor_enabled": true,
   "updated_at": "2026-12-01T09:00:00Z",
   "username": "…",
@@ -242,6 +344,40 @@ curl -s "https://api.vaultscope.de/api/storefront/profile/passkeys" \
     "id": "0192f3a1-…",
     "last_used_at": "2026-12-01T09:00:00Z",
     "name": "…"
+  }
+]
+```
+
+## GET /ssh-keys
+
+The SSH keys saved in your account.
+
+Permission: `account:read`.
+
+**Headers**
+
+| Header | Value | Required |
+|---|---|---|
+| `Authorization` | `Bearer vs_live_…` | yes |
+| `Accept` | `application/json` | no |
+
+**Request**
+
+```bash
+curl -s "https://api.vaultscope.de/api/storefront/ssh-keys" \
+  -H "Authorization: Bearer $VAULTSCOPE_API_KEY"
+```
+
+**Response** `200` (example values)
+
+```json
+[
+  {
+    "created_at": "2026-12-01T09:00:00Z",
+    "fingerprint": "…",
+    "id": "0192f3a1-…",
+    "name": "…",
+    "public_key": "…"
   }
 ]
 ```

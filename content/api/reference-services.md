@@ -171,7 +171,7 @@ Permission: `services:manage`.
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `feedback` | string | no | Free text |
-| `mode` | string | yes | `period_end` ends at the end of the paid period; `immediate` deletes now |
+| `mode` | string | no | `period_end` ends at the end of the paid period; `immediate` deletes now |
 | `reason` | string | no | Why you cancel |
 
 **Request**
@@ -273,7 +273,7 @@ Can also return `404`; see [errors](errors.md#status-codes).
 
 ## POST /services/{id}/reinstall
 
-Reinstall the operating system of a running dedicated server. Erases all data.
+Reinstall the operating system of a VPS or dedicated server. Erases all data.
 
 Permission: `services:manage`.
 
@@ -295,7 +295,7 @@ Permission: `services:manage`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `os` | string | yes | `ubuntu-22.04`, `ubuntu-24.04`, `debian-11`, `debian-12`, `centos-stream-9`, `almalinux-9`, `rockylinux-9`, `fedora-39` or `fedora-40` |
+| `os` | string | yes | An `id` from `GET /services/{id}/server/images` |
 
 **Request**
 

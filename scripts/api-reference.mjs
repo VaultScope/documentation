@@ -9,10 +9,13 @@ const schemas = spec.components.schemas;
 
 // [file, title, intro, paths that belong to it]
 const GROUPS = [
-  ['account', 'Key and account', 'The calling key, your profile and activity.', /^\/(api-keys|profile|activity)/],
-  ['catalog', 'Catalog', 'Products, apps, games and public content. Nothing here changes your account.', /^\/(catalog|config|options|ocd\/apps|ocd\/games|blog|partners|ps|dedicated\/products\/\{id\}\/options)/],
+  ['account', 'Key and account', 'The calling key, your profile, notices, SSH keys and activity.', /^\/(api-keys|profile|activity|notices|ssh-keys)/],
+  ['catalog', 'Catalog', 'Products, apps, games and public content. Nothing here changes your account.', /^\/(catalog|config|options|forum|orders\/form|ocd\/apps|ocd\/games|blog|partners|ps|dedicated\/products\/\{id\}\/options)/],
+  ['servers', 'VPS and dedicated servers', 'State, network, firewalls, snapshots and installation media of a server.', /^\/(firewalls|services\/\{id\}\/server)/],
+  ['storage', 'SFTP storage', 'Usage, files and public links of a storage.', /^\/services\/\{id\}\/storage/],
   ['services', 'Services', 'List, rename, power, reinstall, cancel and delete services.', /^\/services/],
-  ['ocd', 'OCD apps', 'Instances, variables, logs, databases, groups, servers and export.', /^\/ocd\/(instances|groups|nodes|parse-compose|migrat|export)/],
+  ['app-data', 'App files, backups and schedules', 'Files, backups, schedules, the console and automatic updates of apps and game servers.', /^\/ocd\/instances\/\{id\}\/(files|backups|schedules|command|auto-update)/],
+  ['ocd', 'OCD apps', 'Instances, variables, logs, usage, databases, groups, servers and export.', /^\/ocd\/(instances|groups|nodes|glances|parse-compose|migrat|export)/],
   ['domains', 'Domains', 'Web addresses for your apps and the Domain Add-On.', /^\/ocd\/domains/],
   ['orders', 'Orders and billing', 'Place orders, price them, and read or pay invoices.', /^\/(orders|billing|invoices|dedicated)/],
   ['support', 'Support tickets', 'Open and answer tickets and upload attachments.', /^\/tickets/],
@@ -48,7 +51,7 @@ const ABOUT = {
   'POST /services/{id}/stop': 'Stop a service gracefully. The action is queued.',
   'POST /services/{id}/restart': 'Restart a service. The action is queued.',
   'POST /services/{id}/kill': 'Force a service to stop. Unsaved data can be lost.',
-  'POST /services/{id}/reinstall': 'Reinstall the operating system of a running dedicated server. Erases all data.',
+  'POST /services/{id}/reinstall': 'Reinstall the operating system of a VPS or dedicated server. Erases all data.',
   'POST /services/{id}/cancel': 'Cancel a service. Suspended services cannot be cancelled this way.',
   'POST /services/{id}/uncancel': 'Revoke a cancellation at period end.',
   'PUT /ocd/instances/{id}/env': 'Replace the environment variables of an app. They apply after a restart.',
@@ -94,7 +97,68 @@ const ABOUT = {
   'GET /tickets/{id}': 'A ticket with its messages.',
   'POST /tickets': 'Open a ticket.',
   'POST /tickets/{id}/messages': 'Reply to a ticket.',
-  'POST /tickets/{id}/attachments': 'Upload an image to a ticket.',
+  'POST /tickets/{id}/attachments': 'Upload an image, text file or ZIP archive to a ticket.',
+  'GET /ssh-keys': 'The SSH keys saved in your account.',
+  'GET /notices': 'Announcements that currently apply to your account.',
+  'GET /notices/services': 'Services with maintenance or an outage right now.',
+  'GET /forum': 'The forum categories.',
+  'GET /forum/threads': 'Forum discussions. Filter by category or search text.',
+  'GET /forum/threads/{slug}': 'One forum discussion with its posts.',
+  'GET /orders/form/{product_id}': 'What a product asks for besides its plan, with the net price of every choice.',
+  'GET /firewalls': 'Your firewalls and the servers they protect.',
+  'POST /firewalls': 'Create a firewall. It protects nothing until you attach it to a server.',
+  'PUT /firewalls/{id}': 'Change a firewall. The change applies to every server that uses it.',
+  'DELETE /firewalls/{id}': 'Delete a firewall that no server uses.',
+  'GET /services/{id}/server': 'A VPS or dedicated server: its state, addresses and available actions.',
+  'GET /services/{id}/server/usage': 'CPU, disk and network use of a VPS. Memory use is visible only inside the server.',
+  'GET /services/{id}/server/traffic': 'What a dedicated server sent and received, day by day.',
+  'GET /services/{id}/server/images': 'The systems a server can be installed with, and the available ISO images.',
+  'PUT /services/{id}/server/firewall': 'Attach a firewall to a server, or remove it.',
+  'PUT /services/{id}/server/iso': 'Mount an ISO image on a VPS, or eject it. The server boots from it at the next restart.',
+  'PUT /services/{id}/server/reverse-dns': 'Set the reverse DNS name of an address.',
+  'GET /services/{id}/server/snapshots': 'The snapshots of a VPS.',
+  'POST /services/{id}/server/snapshots': 'Create a snapshot of the drive of a VPS. The server keeps running.',
+  'DELETE /services/{id}/server/snapshots/{snapshot}': 'Delete a snapshot.',
+  'POST /services/{id}/server/snapshots/{snapshot}/restore': 'Restore a VPS to a snapshot. Everything that changed since is lost.',
+  'GET /services/{id}/server-backup': 'Whether a server backs itself up to an SFTP storage, and when it last did.',
+  'GET /services/{id}/storage': 'How full a storage is, how to connect, and the SSH keys that open it.',
+  'GET /services/{id}/storage/files': 'The contents of one folder, folders first.',
+  'GET /services/{id}/storage/shares': 'The public links of a storage. Expired links stay listed for 30 days.',
+  'POST /services/{id}/storage/shares': 'Create a public link to a file or folder. Anyone with the link can open it without an account.',
+  'DELETE /services/{id}/storage/shares/{share}': 'Delete a public link. The file stays.',
+  'GET /ocd/glances': 'CPU use of the last 24 hours and the main port of every app and game server.',
+  'GET /ocd/instances/{id}/stats': 'CPU, memory, storage and network use right now.',
+  'GET /ocd/instances/{id}/usage': 'CPU, memory, storage and network use of the last day or week.',
+  'GET /ocd/instances/{id}/startup': 'The runtime version of an app and the versions it can switch to.',
+  'PUT /ocd/instances/{id}/startup': 'Switch to another runtime version. A running app restarts.',
+  'GET /ocd/domains/{domain_id}/check': 'The DNS records and the certificate of a domain as they are right now.',
+  'GET /ocd/instances/{id}/auto-update': 'Whether an app updates itself, when, and how the last update went.',
+  'PUT /ocd/instances/{id}/auto-update': 'Turn on automatic updates. A backup is made before each one.',
+  'DELETE /ocd/instances/{id}/auto-update': 'Turn off automatic updates. An update in progress is completed.',
+  'GET /ocd/instances/{id}/backups': 'The backups of an app or game server.',
+  'POST /ocd/instances/{id}/backups': 'Create a backup of all files. The service keeps running.',
+  'PUT /ocd/instances/{id}/backups/daily': 'Turn the nightly backup on or off. Existing backups stay.',
+  'PUT /ocd/instances/{id}/backups/storage': 'Copy every new backup to an SFTP storage, or stop doing so.',
+  'DELETE /ocd/instances/{id}/backups/{backup}': 'Delete a backup.',
+  'POST /ocd/instances/{id}/backups/{backup}/copy': 'Copy a finished backup to an SFTP storage. The backup list shows when it is done.',
+  'POST /ocd/instances/{id}/backups/{backup}/download-link': 'A temporary address to download a finished backup from.',
+  'POST /ocd/instances/{id}/backups/{backup}/restore': 'Restore a backup. The service stops, and starts again if it was running.',
+  'POST /ocd/instances/{id}/command': 'Send a line to the console of a running service. The answer appears in the log.',
+  'GET /ocd/instances/{id}/files': 'The contents of a folder.',
+  'GET /ocd/instances/{id}/files/content': 'The text of a file, up to 1 MiB.',
+  'PUT /ocd/instances/{id}/files/content': 'Save or upload a file of up to 20 MiB. The body is the raw content.',
+  'POST /ocd/instances/{id}/files/folder': 'Create a folder.',
+  'POST /ocd/instances/{id}/files/rename': 'Rename a file or folder.',
+  'POST /ocd/instances/{id}/files/compress': 'Pack files and folders into an archive in the same folder.',
+  'POST /ocd/instances/{id}/files/extract': 'Extract an archive into its folder. Files with the same name are replaced.',
+  'POST /ocd/instances/{id}/files/delete': 'Delete files and folders permanently.',
+  'POST /ocd/instances/{id}/files/download-link': 'A temporary address to download a file from.',
+  'GET /ocd/instances/{id}/schedules': 'The schedules of an app or game server, without the nightly backup.',
+  'POST /ocd/instances/{id}/schedules': 'Create a schedule.',
+  'PUT /ocd/instances/{id}/schedules/{schedule}': 'Change a schedule. Its ID can change, so use the one in the response.',
+  'DELETE /ocd/instances/{id}/schedules/{schedule}': 'Delete a schedule.',
+  'POST /ocd/instances/{id}/schedules/{schedule}/run': 'Run a schedule once, now. Works for disabled schedules, too.',
+  'POST /tickets/{id}/close': 'Close a ticket. A reply opens it again.',
 };
 
 // What a field means or accepts, where the spec only gives its type. "Schema.field" wins over "field".
@@ -129,14 +193,28 @@ const FIELDS = {
   mode: '`period_end` ends at the end of the paid period; `immediate` deletes now',
   reason: 'Why you cancel',
   feedback: 'Free text',
-  os: '`ubuntu-22.04`, `ubuntu-24.04`, `debian-11`, `debian-12`, `centos-stream-9`, `almalinux-9`, `rockylinux-9`, `fedora-39` or `fedora-40`',
+  os: 'An `id` from `GET /services/{id}/server/images`',
   subject: 'Ticket subject',
   content: 'Message text',
   category: '`support` for technical and billing questions, `abuse` or `dmca`',
   priority: '`low`, `normal`, `high` or `critical`',
   related_service_id: 'The affected service',
-  file: 'PNG, JPEG or WebP image, up to 10 MB',
+  file: 'PNG, JPEG or WebP image, text file (such as LOG, TXT or CONF) or ZIP archive, up to 10 MB',
   yaml: 'The Compose file as text',
+  script_id: 'A saved start script that a new VPS runs on its first boot',
+  directory: 'The folder. Left out: the main folder',
+  names: 'Names in this folder, up to 200',
+  'WhichFile.path': 'Path of the file',
+  'RenameFile.from': 'Present name in this folder',
+  'RenameFile.to': 'New name',
+  'WriteFirewall.rules': '`protocol` (`tcp`, `udp`, `icmp`), `ports` and `sources`. No sources means everyone. Whatever no rule names is blocked',
+  'ChosenFirewall.firewall_id': 'Firewall ID, or `null` for none',
+  'ReverseDns.name': 'The name, such as `mail.example.com`. `null` restores the default',
+  'IsoChoice.iso': 'An ISO `id` from `GET /services/{id}/server/images`, or `null` to eject',
+  'SetAutoUpdate.accept_risks': 'Must be `true`: you accept the risks of an update',
+  'SaveSchedule.steps': 'One to ten. `action` is `start`, `stop`, `restart`, `backup` or `command`; `command` and `wait_seconds` (up to 900) are optional',
+  'SaveSchedule.times': 'When it runs, as cron fields',
+  'SaveSchedule.only_when_online': 'Skip it while the service is stopped',
 };
 const SKIP_FIELDS = new Set(['attribution', 'attachments']);
 
@@ -188,10 +266,30 @@ const REQUEST_SAMPLE = {
   CancelServicePayload: { mode: 'period_end' },
   ReinstallPayload: { os: 'debian-12' },
   StorefrontCreateTicketPayload: { category: 'support', priority: 'normal', subject: 'App returns 502', content: 'Since 09:00 UTC …', related_service_id: 'SERVICE_ID' },
+  WriteFirewall: { name: 'Web', rules: [{ protocol: 'tcp', ports: '443', sources: [] }, { protocol: 'tcp', ports: '22', sources: ['203.0.113.7'] }] },
+  ChosenFirewall: { firewall_id: 'FIREWALL_ID' },
+  IsoChoice: { iso: 'ISO_ID' },
+  ReverseDns: { address: '203.0.113.10', name: 'mail.example.com' },
+  NewSnapshot: { name: 'Before the upgrade' },
+  NewStorageLink: { path: '/videos/clip.mp4', expires_at: '2027-01-31T00:00:00Z' },
+  SetAutoUpdate: { accept_risks: true, days: [1, 4], from_hour: 3, hours: 2, time_zone: 'Europe/Berlin' },
+  CreateBackup: { name: 'Before the update' },
+  SetDailyBackup: { on: true },
+  SetBackupStorage: { storage_id: 'STORAGE_ID', keep: 14 },
+  CopyBackup: { storage_id: 'STORAGE_ID' },
+  RestoreBackup: { replace_all: false },
+  NewCommand: { command: 'say Restart in five minutes' },
+  SomeFiles: { directory: '/', names: ['world'] },
+  WhichFile: { path: '/server.properties' },
+  OneArchive: { directory: '/', name: 'world.tar.gz' },
+  NewFolder: { directory: '/', name: 'plugins' },
+  RenameFile: { directory: '/', from: 'old.txt', to: 'new.txt' },
+  SaveSchedule: { name: 'Nightly restart', on: true, timezone: 'Europe/Berlin', times: { minute: '0', hour: '5', day_of_month: '*', month: '*', day_of_week: '*' }, steps: [{ action: 'command', command: 'say Restart in 5 minutes' }, { action: 'restart', wait_seconds: 300 }] },
+  ChooseRuntime: { image: 'IMAGE' },
   AddMessagePayload: { content: 'Here are the logs …' },
 };
 
-const placeholder = { '{id}': 'ID', '{db_id}': 'DATABASE_ID', '{domain_id}': 'DOMAIN_ID', '{slug}': 'SLUG' };
+const placeholder = { '{id}': 'ID', '{db_id}': 'DATABASE_ID', '{domain_id}': 'DOMAIN_ID', '{slug}': 'SLUG', '{product_id}': 'PRODUCT_ID', '{backup}': 'BACKUP_ID', '{schedule}': 'SCHEDULE_ID', '{snapshot}': 'SNAPSHOT_ID', '{share}': 'LINK_ID' };
 const curlPath = (path) => path.replace(/\{\w+\}/g, (m) => placeholder[m]);
 const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const table = (head, rows) => `| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n${rows.map((r) => `| ${r.map(cell).join(' | ')} |`).join('\n')}\n`;
@@ -211,6 +309,8 @@ function section({ method, path, op }) {
   const headers = [];
   if (perm !== 'none') headers.push(['`Authorization`', '`Bearer vs_live_…`', 'yes']);
   if (contentType === 'application/json') headers.push(['`Content-Type`', '`application/json`', 'yes']);
+  const raw = contentType === 'application/octet-stream';
+  if (raw) headers.push(['`Content-Type`', '`application/octet-stream`', 'yes']);
   if (multipart) headers.push(['`Content-Type`', '`multipart/form-data; boundary=…` (set by your client)', 'yes']);
   headers.push(['`Accept`', path.endsWith('/pdf') ? '`application/pdf`' : '`application/json`', 'no']);
 
@@ -220,7 +320,7 @@ function section({ method, path, op }) {
   if (schemaName) {
     const body = schemas[schemaName];
     const rows = Object.entries(body.properties ?? {}).filter(([k]) => !SKIP_FIELDS.has(k)).map(([k, v]) =>
-      [`\`${k}\``, typeName(v), body.required?.includes(k) ? 'yes' : 'no', FIELDS[`${schemaName}.${k}`] ?? FIELDS[k] ?? '']);
+      [`\`${k}\``, typeName(v), body.required?.includes(k) ? 'yes' : 'no', FIELDS[`${schemaName}.${k}`] ?? FIELDS[k] ?? v.description ?? '']);
     out += `\n**${multipart ? 'Form fields' : 'Body'}**\n\n${table(['Field', 'Type', 'Required', 'Notes'], rows)}`;
   }
 
@@ -228,6 +328,7 @@ function section({ method, path, op }) {
   if (perm !== 'none') curl.push('-H "Authorization: Bearer $VAULTSCOPE_API_KEY"');
   if (path.endsWith('/pdf')) curl.push('-H "Accept: application/pdf"', '-o invoice.pdf');
   if (multipart) curl.push('-F "file=@screenshot.png"');
+  if (raw) curl.push('-H "Content-Type: application/octet-stream"', '--data-binary @server.properties');
   if (contentType === 'application/json') {
     if (!REQUEST_SAMPLE[schemaName]) throw new Error(`Add a request sample for ${schemaName}`);
     curl.push('-H "Content-Type: application/json"', `-d '${JSON.stringify(REQUEST_SAMPLE[schemaName])}'`);
