@@ -19,7 +19,7 @@ ref: Status page | https://status.vaultscope.de/status/vs
 | Problem | Cause and solution |
 |---|---|
 | Own domain will not verify | A record is missing or not propagated, a proxy hides the CNAME, or the Domain Add-On is not active. See [DNS records](../ocd/domains.md#dns-records-for-your-own-domain) |
-| Saving variables through the API is rejected | A [reserved name](../ocd/overview.md#reserved-variable-names) or a variable the app does not have |
+| Saving variables through the API is rejected | A [reserved name](../ocd/overview.md#reserved-variable-names) or a setting the app does not have. [Variables of your own](../ocd/overview.md#variables-of-your-own) have their own address |
 | New value has no effect | Restart the app |
 | App stops shortly after starting | Usually a missing setting; read **Logs** |
 | The app broke after an update | [Restore the backup](../ocd/backups.md#restore-a-backup) from before |

@@ -52,14 +52,18 @@ The app appears under **Services** and runs after a few minutes. Only catalog ap
 
 **Import .env** fills in the values from a `.env` file; it is read in your browser only. **Export .env** saves the current values without secrets. Secrets that are set are not shown; enter a new value to change one.
 
-Only the settings an app offers can be changed. Variables of your own are not accepted. If you run your own code, put them in a `.env` file under **Files** and load it in your code.
+### Variables of your own
+
+Runtimes such as Node.js, Python and Java also take variables of your own, for example `DISCORD_TOKEN`. Add them under **Settings → Your own variables**, up to 64 per app, then restart. To add several, paste the contents of a `.env` file into a name field.
+
+They are stored in the file `.vs-variables` in the main folder of the app and are part of its backups. Ready-made apps and games take only the settings they offer.
 
 ### Reserved variable names
 
 Names must start with a letter or underscore and contain only letters, digits and underscores. These are rejected:
 
-- Exactly: `PATH`, `HOME`, `SHELL`, `USER`, `STARTUP`, `STARTUP_COMMAND`, `APP_IMAGE`, `OCD_APP_SLUG`, `DOCKER_HOST`, `DOCKER_TLS_VERIFY`, `DOCKER_CERT_PATH`, `LD_PRELOAD`, `LD_LIBRARY_PATH`
-- Starting with: `VAULTSCOPE_`, `PELICAN_`, `P_SERVER_`, `SERVER_`, `ALLOCATION_`, `NODE_`
+- Exactly: `PATH`, `HOME`, `SHELL`, `USER`, `STARTUP`, `STARTUP_COMMAND`, `APP_IMAGE`, `APP_VERSION`, `OCD_APP_SLUG`, `DOCKER_HOST`, `DOCKER_TLS_VERIFY`, `DOCKER_CERT_PATH`, `LD_PRELOAD`, `LD_LIBRARY_PATH`, `SERVER_MEMORY`, `SERVER_IP`, `SERVER_PORT`, `SERVER_UUID`
+- Starting with: `VAULTSCOPE_`, `PELICAN_`, `P_SERVER_`, `ALLOCATION_`
 
 ## Updates
 

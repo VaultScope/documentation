@@ -35,7 +35,7 @@ curl -s -X POST "$API/services/SERVICE_ID/restart" -H "$AUTH"
 
 ## Change variables and restart
 
-Needs `ocd:manage` and `services:power`. `env` replaces the stored set, so send **every** variable you want to keep. Only variables the app has are accepted; `GET /ocd/apps/{slug}` lists them.
+Needs `ocd:manage` and `services:power`. `env` replaces the stored set, so send **every** variable you want to keep. Only settings the app has are accepted; `GET /ocd/apps/{slug}` lists them. For variables of your own, such as a bot token, send `{ "variables": { ... } }` to `PUT /ocd/instances/{id}/variables` in the same way.
 
 ```bash
 curl -s -X PUT "$API/ocd/instances/SERVICE_ID/env" -H "$AUTH" \
