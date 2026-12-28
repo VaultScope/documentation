@@ -37,6 +37,8 @@ On `POST`, `PUT`, `PATCH` and `DELETE`, a key that is missing, mistyped, revoked
 | restricted to the VaultScope MCP server | An MCP-only key was used directly |
 | not enabled for MCP | An API-only key was used through the hosted MCP server |
 | cannot attach payments | Remove `payment_intent_id`; you get a checkout link |
+| only counts for some of your services | The key is [limited to some services](connected-apps.md#limit-an-app-or-key-to-some-services), and this is not one of them |
+| has to allow this first | The key has to [ask first](connected-apps.md#be-asked-first). Show `approval_url` to the user |
 | may only order OCD products | The key has `orders:ocd` and ordered something else |
 
 ## Retries
