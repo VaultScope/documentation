@@ -8,14 +8,41 @@ ref: Gemini CLI: MCP servers | https://geminicli.com/docs/tools/mcp-server/
 
 # Set up your assistant
 
-Create one API key, then pick your assistant below.
+Claude Code and Codex connect by signing in. Other assistants use an API key unless they can sign in, too.
 
-## 1. Create a key
+## Connect by signing in
 
-1. Open [Dashboard → API](https://vaultscope.de/dashboard/api).
-2. Name the key after the assistant, for example `codex-laptop`.
-3. Start with **Read only** permissions. Add more only when a task needs them.
-4. Select the **MCP** channel only.
+::: tabs
+== Claude Code
+```bash
+claude mcp add --scope user --transport http vaultscope https://mcp.vaultscope.dev/mcp
+claude mcp login vaultscope
+```
+
+`--scope user` makes it available in every project. In a session, you can also sign in with `/mcp`.
+
+== Codex
+```bash
+codex mcp add vaultscope --url https://mcp.vaultscope.dev/mcp
+codex mcp login vaultscope
+```
+
+== Other clients
+Add a remote MCP server with the address `https://mcp.vaultscope.dev/mcp`. If the client can sign in, your browser opens vaultscope.de. If it does not, [use a key](#connect-with-a-key).
+:::
+
+Your browser opens vaultscope.de. Check that the request comes from your assistant, choose what it may do and until when, and allow it. **Read only** is a good start. More about this page: [Connected apps and approvals](../api/connected-apps.md).
+
+Then [check that it works](#check-it-works).
+
+## Connect with a key
+
+### Create a key
+
+1. Open [API keys](https://vaultscope.de/dashboard/api) and select **New key**.
+2. Name the key after the assistant, for example `gemini-laptop`.
+3. Start with the preset **Read only**. Add more only when a task needs it.
+4. Under **Works with**, choose **MCP**.
 5. Set an expiry, for example 90 days, and copy the key. It is shown once.
 
 Most guides read the key from the environment variable `VAULTSCOPE_API_KEY`, so it stays out of config files:
@@ -36,7 +63,7 @@ Stores it for your user; open a new terminal afterwards:
 ```
 :::
 
-## 2. Connect your assistant
+### Add the server
 
 :::: tabs
 == Claude Code
@@ -215,7 +242,7 @@ The key is stored in that file in plain text.
 
 **claude.ai in the browser**
 
-Custom connectors take a URL only. Adding `https://mcp.vaultscope.dev/mcp` gives you the public catalog tools; account tools need Claude Code or Claude Desktop.
+Custom connectors take an address instead of a key. Add `https://mcp.vaultscope.dev/mcp`; without signing in you get the public catalog tools.
 
 == Cursor
 Create `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
@@ -265,6 +292,6 @@ npx -y mcp-remote https://mcp.vaultscope.dev/mcp --header "Authorization: Bearer
 If it cannot send headers, only the public catalog tools work.
 ::::
 
-## 3. Check it works
+## Check it works
 
-Ask the assistant: "Who am I on VaultScope?" It should name your account and list what the key may do. Then follow the [tutorial](tutorial.md), or see [troubleshooting](troubleshooting.md) if it cannot connect.
+Ask the assistant: "Who am I on VaultScope?" It should list what it may do. Then follow the [tutorial](tutorial.md), or see [troubleshooting](troubleshooting.md) if it cannot connect.

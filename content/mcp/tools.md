@@ -5,9 +5,9 @@ ref: Model Context Protocol | https://modelcontextprotocol.io
 
 # MCP tools, resources and prompts
 
-Tools marked **(confirm)** act only when called with `confirm: true`, so the assistant has to ask you first. A tool whose permission the key lacks returns an error.
+Tools marked **(confirm)** act only when called with `confirm: true`, so the assistant has to ask you first. A tool whose permission is missing returns an error. If [Ask me first](../api/connected-apps.md#be-asked-first) is on, some tools return a link that you have to approve.
 
-## Catalog and platform (no key)
+## Catalog and platform (no sign-in)
 
 | Tool | Parameters | Does |
 |---|---|---|
@@ -15,7 +15,6 @@ Tools marked **(confirm)** act only when called with `confirm: true`, so the ass
 | `vaultscope_search_ocd_apps` | `query?, category?, min_tier?, managed_only?, limit?` | Search OCD apps |
 | `vaultscope_check_tier_compatibility` | `slug, tier?` | Smallest plan for an app, or whether one fits |
 | `vaultscope_get_platform_info` | `topic?` | Plans, domains, permissions, licensing |
-| `vaultscope_get_dedicated_options` | `product_id` | Dedicated hardware options |
 
 ## Account
 
@@ -32,7 +31,7 @@ Tools marked **(confirm)** act only when called with `confirm: true`, so the ass
 | `vaultscope_get_service` | `services:read` | `service_id` | One service, without credentials |
 | `vaultscope_service_power` | `services:power` | `service_id, action, confirm?` | start, stop, restart, kill; stop and kill **(confirm)** |
 | `vaultscope_cancel_service` | `services:manage` | `service_id, action, confirm?` | Cancel **(confirm)** or resume |
-| `vaultscope_reinstall_service` | `services:manage` | `service_id, os, confirm` | Reinstall a VPS or dedicated server; erases all data **(confirm)** |
+| `vaultscope_reinstall_service` | `services:manage` | `service_id, os?, confirm` | Reinstall a VPS or dedicated server; erases all data **(confirm)**. Without `os` it lists the available systems |
 
 ## OCD apps and domains
 
@@ -55,6 +54,7 @@ Tools marked **(confirm)** act only when called with `confirm: true`, so the ass
 | `vaultscope_order_ocd_app` | `orders:ocd` | `app_slug, tier, env?, hostname?, group_id?, target_node_id?, promo_code?` | Order an OCD app |
 | `vaultscope_order_product` | `orders:create` | `product_id, billing_cycle?, config_options?, config?, hostname?, promo_code?, order_notes?` | Order any product |
 | `vaultscope_check_coupon` | `orders:create` or `orders:ocd` | `product_id, promo_code, billing_cycle?, config_options?` | Check a promo code |
+| `vaultscope_get_dedicated_options` | any key | `product_id` | Dedicated hardware options |
 | `vaultscope_quote_dedicated` | `orders:create` | `product_id, billing_cycle?, config_options?` | Exact dedicated price |
 
 ## Billing and support

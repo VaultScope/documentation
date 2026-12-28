@@ -1,6 +1,7 @@
 ---
-related: apps/mobile, api/keys
-ref: Dashboard: API keys | https://vaultscope.de/dashboard/api
+related: apps/mobile, api/connected-apps, account/alerts
+ref: Our Discord server | https://discord.gg/aP64jMRbeh
+ref: Dashboard: connected apps | https://vaultscope.de/dashboard/api
 icon: discord
 ---
 
@@ -12,7 +13,7 @@ Vi answers questions in Discord and can show and control your own services. It r
 
 | Command | Shows |
 |---|---|
-| `/docs` | Search this documentation |
+| `/docs`, `/kb` | Search this documentation or the knowledge base |
 | `/products`, `/pricing` | Products and prices |
 | `/apps`, `/games` | OCD apps and game server types |
 | `/status` | Platform status |
@@ -21,23 +22,34 @@ Vi answers questions in Discord and can show and control your own services. It r
 
 ## Commands for your account
 
-| Command | Does | Key permission |
+| Command | Does | Permission |
 |---|---|---|
-| `/connect` | Connect your API key | — |
-| `/permissions` | Show what the connected key may do | any key |
+| `/connect` | Connect your VaultScope account | — |
+| `/permissions` | Show what Vi may do | any |
 | `/services` | List services; start, stop, restart, kill | `services:read`, `services:power` |
 | `/invoices` | List invoices | `billing:read` |
-| `/disconnect` | Remove the stored key | — |
+| `/disconnect` | End the connection | — |
 
 Replies to these commands are visible only to you. Vi cannot order anything or open tickets.
 
 ## Connect your account
 
-1. [Create an API key](../api/keys.md#create-a-key) with only the permissions you want Vi to have, on the **api** channel.
-2. Run `/connect` and paste the key into the dialog. Never post a key in a chat message.
+1. Type `/connect` on our Discord server. Vi answers with a link that only you can see. It is valid for ten minutes.
+2. Open it and sign in. The dashboard shows which Discord account is asking.
+3. Choose what Vi may do and until when, and allow it. Vi replies in Discord a few seconds later.
 
-Vi stores the key encrypted and bound to your Discord user. If the API rejects it (revoked or expired), Vi deletes it. To cut off access at any time, revoke the key in the dashboard or run `/disconnect`.
+> Only allow the request if you typed `/connect` yourself just now.
 
-## Linked roles
+You can also enter an [API key](../api/keys.md#create-a-key) of your own that works with the REST API. Enter it only in Vi's private form, never in a chat message.
 
-Linking your Discord account under **Dashboard → Account → Preferences** is separate from `/connect`; it is used for server roles such as verified customer.
+Vi stores its key encrypted and bound to your Discord user.
+
+## End the connection
+
+Run `/disconnect`, or revoke Vi under [API keys → Connected apps](https://vaultscope.de/dashboard/api). A key you made yourself keeps working after `/disconnect` until you delete it in the dashboard.
+
+## Roles on our Discord server
+
+Link your Discord account under [Account → Details](https://vaultscope.de/dashboard/profile). You get the customer role once a service is running, usually within ten minutes. This is separate from `/connect` and gives Vi no access.
+
+With a linked account you can also receive [alerts](../account/alerts.md) as direct messages.

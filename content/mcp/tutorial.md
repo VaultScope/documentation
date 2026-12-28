@@ -5,13 +5,13 @@ ref: Dashboard: API keys | https://vaultscope.de/dashboard/api
 
 # Tutorial: your first session with an assistant
 
-This works with any [connected assistant](setup.md). Each step shows what to type, what the key needs and what happens.
+This works with any [connected assistant](setup.md). Each step shows what to type, which permission it needs and what happens.
 
 ## 1. Check the connection
 
 > Who am I on VaultScope, and what are you allowed to do?
 
-Needs any key. The assistant calls `vaultscope_whoami` and lists the key's permissions and channels.
+Needs no particular permission. The assistant calls `vaultscope_whoami` and lists what it may do.
 
 ## 2. Find an app and its plan
 
@@ -21,7 +21,7 @@ Needs no permission. The assistant searches the app catalog and checks plan comp
 
 ## 3. Order it
 
-Add `orders:ocd` (create a new key and update your client).
+Needs `orders:ocd`. If it is missing, connect the assistant again and add it, or create a new key.
 
 > Order Uptime Kuma on the smallest plan that runs it.
 
@@ -57,7 +57,7 @@ Needs `tickets:write` and `ocd:read`.
 
 ## More things to ask
 
-| Ask | Key needs |
+| Ask | Needs |
 |---|---|
 | "What do I pay each month, and is anything unpaid?" | `billing:read` `services:read` |
 | "Which of my services are not running?" | `services:read` |
