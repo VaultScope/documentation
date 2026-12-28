@@ -1,6 +1,6 @@
 ---
-related: account/billing, apps/mobile, help/support
-ref: Account settings | https://vaultscope.de/dashboard/profile
+related: account/alerts, account/billing, apps/mobile
+ref: Notifications | https://vaultscope.de/dashboard/notifications
 ref: Status page | https://status.vaultscope.de/status/vs
 ---
 
@@ -21,9 +21,19 @@ ref: Status page | https://status.vaultscope.de/status/vs
 
 Check your spam folder if one is missing.
 
+## News in the dashboard
+
+Planned maintenance and news about your services appear at the top of the dashboard. If you close one there, you still find it under [Notifications](https://vaultscope.de/dashboard/notifications).
+
+If the machine a service runs on stops responding, the service's page says so.
+
+## Alerts for your services
+
+Get a message when storage fills up, a server crashes, a backup fails or an invoice is due: [set up alerts](alerts.md).
+
 ## Invoice recipients
 
-Invoices can also go to other addresses, such as your accounting team. Add them under **Account → Billing → Invoice Recipients**; each address confirms first.
+Invoices can also go to other addresses, such as your accountants. See [Invoice recipients](billing.md#invoice-recipients).
 
 ## Other ways to be notified
 

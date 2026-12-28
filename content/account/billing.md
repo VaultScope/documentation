@@ -1,38 +1,50 @@
 ---
 related: account/policies, getting-started/ordering, account/notifications
-ref: Billing page | https://vaultscope.de/dashboard/profile/billing
+ref: Billing | https://vaultscope.de/dashboard/billing
 ref: Hosting terms | https://vaultscope.de/legal/hosting-terms
 ---
 
 # Billing and invoices
 
-## Pay and download
+## Pay an invoice
 
-1. Open [Dashboard → Account → Billing](https://vaultscope.de/dashboard/profile/billing).
-2. Select **Pay Open Invoice** for the whole balance, or **Pay Now** next to one invoice.
-3. Download any invoice as a PDF from its row.
+Open [Billing](https://vaultscope.de/dashboard/billing) and select **Pay now**. You can pay by card, Apple Pay, Google Pay, PayPal, Klarna or SEPA where available.
+
+## Download invoices
+
+Each invoice has a PDF. To get several at once, for example for your tax return, filter by **Paid** or by year and select **Download … as ZIP**.
+
+## Current costs
+
+**Current costs** lists what each service costs, when the next payment is due, and what is free or ending. Add-ons, such as the [Domain Add-On](../ocd/domains.md#what-is-included), are listed and cancelled on the same page.
 
 ## Due dates and suspension
 
 | When | What happens |
 |---|---|
-| Invoice issued | It is pending and due in 14 days |
+| Invoice issued | It is due in 14 days |
 | 7 days before the due date | Reminder email |
 | Day after the due date | Marked overdue |
-| More than 7 days overdue | The service is suspended until paid. An unpaid Domain Add-On is suspended too |
+| More than 7 days overdue | The service is paused until you pay. Your data stays. An unpaid Domain Add-On is paused too |
 
 ## Cancelling a service
 
-- **Cancel at Period End** keeps the service until the paid period ends and stops renewal. You can revoke it until then.
-- **Immediate deletion** removes the service and its data now. It cannot be undone, so copy your data first.
+Open the service, then **Settings → Cancel service**.
+
+- **At period end** keeps the service until the paid period ends, with no more payments. Until then you can select **Undo cancellation**.
+- **Immediately** ends it now and deletes its data right away. This cannot be undone, so download what you need first. You type the service's name to confirm.
 
 ## Invoice recipients
 
-Add more addresses, for example your accounting team, under **Billing → Invoice Recipients**. Each address confirms by email before it receives invoices.
+Invoices go to your account address. Companies can add more addresses, for example their accountants, under **Billing → Invoices by email**. Each address receives invoices once the link in our email has been opened.
 
-## VAT
+## Billing address and VAT
 
-Business customers enter their EU VAT ID on the **Account** page; it is checked against the EU VIES service. Invoices carry the notice required under § 19 UStG.
+Select **Change** next to the billing address. A VAT ID is checked in the EU register when you save. Invoices carry the notice required under § 19 UStG.
+
+## Offers from support
+
+If we agree on extra work in a [ticket](../help/support.md#offers-in-a-ticket), you accept our offer there with one click. The invoice then appears under **Billing**.
 
 ## Invoice records
 

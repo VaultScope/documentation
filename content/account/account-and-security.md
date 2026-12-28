@@ -1,5 +1,5 @@
 ---
-related: account/notifications, api/keys, help/faq
+related: account/ssh-keys, api/keys, help/faq
 ref: Security settings | https://vaultscope.de/dashboard/profile/mfa
 ref: Privacy policy | https://vaultscope.de/legal/privacy
 ---
@@ -14,7 +14,7 @@ Registration is open to private and business customers in the 27 EU member state
 2. Enter a username, your full name, email address and a password of at least 8 characters.
 3. Choose your country, then start typing your street. Picking a suggestion fills in postal code and city.
 4. Businesses: add the company name and EU VAT ID (for example `DE123456789`). You can also add them later.
-5. Open the confirmation email and follow the link. It is valid for a limited time; you can request a new one under **Dashboard → Account**.
+5. Open the confirmation email and follow the link. It is valid for a limited time; you can request a new one under **Account**.
 
 If you came from a partner page (`vaultscope.de/ps/...`), complete the order from that page. Otherwise the partner's trial, preset app or add-ons are not applied.
 
@@ -28,51 +28,62 @@ Go to [vaultscope.de/login](https://vaultscope.de/login). With two-factor authen
 2. Open the link in the email. It is valid for 1 hour.
 3. Set a new password (8 to 72 characters). All devices are signed out; two-factor authentication stays on.
 
-## Change your password
-
-Under **Security**. This also updates your OCD Panel sign-in.
-
-## Your profile pages
+## Your account pages
 
 | Page | What you do there |
 |---|---|
-| [Account](https://vaultscope.de/dashboard/profile) | Name, username, contact and billing details, VAT ID check |
-| [Security](https://vaultscope.de/dashboard/profile/mfa) | Password, passkeys, two-factor authentication, SFTP password |
-| [Billing](https://vaultscope.de/dashboard/profile/billing) | Open invoices, renewals, payments, invoice PDFs, invoice recipients |
-| [Preferences](https://vaultscope.de/dashboard/profile/preferences) | Quick navigation shortcuts, linking Discord |
-| [Activity](https://vaultscope.de/dashboard/profile/activity) | Sign-ins, billing events, service changes, domain actions, API key changes |
-| [Privacy and data](https://vaultscope.de/dashboard/profile/privacy) | Export your data, close your account |
+| [Details](https://vaultscope.de/dashboard/profile) | Username, name, address, VAT ID, email address, customer number, language and design, Discord, data export, account deletion |
+| [Security](https://vaultscope.de/dashboard/profile/mfa) | Password, two-factor authentication, passkeys, SFTP password for apps and game servers |
+| [Devices](https://vaultscope.de/dashboard/profile/sessions) | Where you are signed in |
+| [SSH keys](https://vaultscope.de/dashboard/profile/keys) | [SSH keys and start scripts](ssh-keys.md) for servers and storage |
+
+Your username is shown with your posts in the [forum](../help/forum.md), instead of your name.
+
+## Change your password
+
+Under **Security**. This signs out all your other devices and also changes your OCD Panel sign-in.
+
+## Change your email address
+
+1. Under **Details**, change the email address and confirm with your password.
+2. Open the link we send to the new address. It is valid for 1 hour.
+
+From then on the new address applies, and you sign in again on every device.
 
 ## Two-factor authentication
 
-Works with any TOTP app, for example Ente Auth, Bitwarden, 1Password or Google Authenticator.
+Works with any TOTP app, for example Aegis, 2FAS, Bitwarden or Google Authenticator.
 
-1. Open **Security** and select **Set up 2FA**.
-2. Scan the QR code (or enter the secret) and confirm with the code your app shows.
-3. Save the recovery codes somewhere safe. Each one works once.
+1. Open **Security** and select **Set up** next to **Two-factor authentication**.
+2. Scan the QR code (or enter the key) and confirm with the code your app shows.
+3. Save the recovery codes somewhere safe. Each one works once, and they are shown only this once.
 4. Sign out and in again to check that it works.
 
 ## Passkeys
 
-1. Open **Security → Passkeys** and select **Add passkey**.
-2. Name it, confirm with your password, then confirm on your device.
-
-"Sign in with a passkey" needs no email, password or code, and also works for the OCD Panel. Your password and 2FA remain as a fallback. If you lose a device, remove its passkey on the same page.
+With a passkey you sign in by fingerprint, face or PIN, without email, password or code. It also works for the OCD Panel. Add one under **Security → Passkeys**. Your password and two-factor authentication remain as a fallback. If you lose a device, remove its passkey on the same page.
 
 ## Lost your authenticator
 
-Sign in with a recovery code, turn 2FA off (this needs your password plus a code or recovery code) and set it up again. With no recovery codes left, email [support@vaultscope.de](mailto:support@vaultscope.de) from your account's email address.
+Sign in with a recovery code, turn two-factor authentication off (this needs your password plus a code or recovery code) and set it up again. With no recovery codes left, email [support@vaultscope.de](mailto:support@vaultscope.de) from your account's email address.
+
+## Signed-in devices
+
+**Devices** lists every browser that is signed in, with its last use, and any access by our support team. Sign out one device or all others. If you don't recognise one, sign it out and change your password. API keys and connected apps are not affected; end those under **API keys**.
 
 ## Keep your account safe
 
-- If the activity log shows something you did not do: change your password, revoke all API keys and [open a ticket](../help/support.md).
-- API keys bypass 2FA by design. Give them the [fewest permissions](../api/keys.md#permissions) they need and an expiry date.
-- API keys can never change your password, 2FA or other keys.
+- If the [activity log](../getting-started/dashboard.md#activity-log) shows something you did not do: change your password, delete your API keys, revoke connected apps and [open a ticket](../help/support.md).
+- API keys do not ask for a second factor when they are used. Give them the [fewest permissions](../api/keys.md#permissions) they need and an expiry date.
+- API keys can never change your password, two-factor authentication or other keys.
 
 ## Export your data
 
-Under **Privacy and data → Export your data** you receive a ZIP file with your profile, services, orders, invoices, tickets and activity.
+Under **Details → Your data**, select **Request**. You receive a ZIP file with everything stored for your account by email within a few minutes. Passwords are not included.
 
 ## Close your account
 
-Go to **Privacy and data → Close Account** and enter your current password. This works once every service is terminated. Open invoices do not block closing: they stay payable, and only the details needed to collect them, plus legally required invoices, are kept. Everything else is deleted, including your OCD Panel account.
+Select **Delete account** under **Details** and enter your password. This works once all your services have ended. Your account and personal data are deleted immediately, including your OCD Panel account.
+
+- Open invoices still have to be paid, and invoices are kept for as long as the law requires.
+- Your forum posts remain, without your username.
