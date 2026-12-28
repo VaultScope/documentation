@@ -11,7 +11,7 @@ ref: Contact | https://vaultscope.de/company/contact
 
 1. Open [Dashboard → Support](https://vaultscope.de/dashboard/support) and select **Open Ticket**.
 2. Choose **Technical Support** (also for billing and network questions) and the affected service. Describe what you expected and what happened, with error messages and times.
-3. Attach screenshots if useful: PNG, JPEG, WebP or GIF, up to 10 MB each.
+3. Attach screenshots if useful: PNG, JPEG or WebP, up to 10 MB each.
 
 ## Priority
 

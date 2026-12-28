@@ -33,14 +33,14 @@ When it is ready, the app appears under **Dashboard → OCD** as running, and **
 
 ## The app page
 
-| Tab | What it does |
-|---|---|
-| Overview & Runtime | Start, restart, stop, kill (force stop), reinstall, group assignment, **View in OCD** |
-| Domains & Routing | [Web addresses for the app](domains.md) |
-| Portable Docker Compose & Migration | View the Compose definition and [export](export.md) |
-| Environment Variables (.env) | Runtime settings |
-| Databases | [Databases for the app](databases.md) |
-| Container Logs | Recent output; look here first when an app does not start |
+| Tab | What it does | API permission |
+|---|---|---|
+| Overview & Runtime | Start, restart, stop, kill (force stop), reinstall, group assignment, **View in OCD** | `services:power`, `services:manage` |
+| Domains & Routing | [Web addresses for the app](domains.md) | `ocd:manage` |
+| Portable Docker Compose & Migration | View the Compose definition and [export](export.md) | `ocd:manage` |
+| Environment Variables (.env) | Runtime settings | `ocd:manage` |
+| Databases | [Databases for the app](databases.md) | `ocd:read`, `ocd:manage` |
+| Container Logs | Recent output; look here first when an app does not start | `ocd:read` |
 
 For a live console and file access, use the [OCD Panel](panel.md).
 
