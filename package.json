@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "api-reference": "node scripts/api-reference.mjs",
     "dev": "node src/dev.mjs",
     "build": "node src/build.mjs",
     "deploy": "node src/build.mjs && npx wrangler@4 deploy",

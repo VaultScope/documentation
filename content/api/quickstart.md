@@ -68,7 +68,8 @@ The response:
 |---|---|
 | Base URL | `https://api.vaultscope.de/api/storefront` |
 | Authentication | `Authorization: Bearer vs_live_…` |
-| Format | JSON bodies; send `Content-Type: application/json` when writing. IDs are UUIDs, times ISO 8601 in UTC, amounts EUR |
+| Headers | `Authorization` on every call, `Content-Type: application/json` when writing; [full list](reference.md#request-headers) |
+| Format | JSON bodies. IDs are UUIDs, times ISO 8601 in UTC, amounts EUR |
 | Errors | Non-2xx status with `{"error": "…"}`; see [Errors and limits](errors.md) |
 | Rate limit | 120 requests per minute per IP address, then `429` |
 | OpenAPI | [api.vaultscope.de/api/openapi/storefront.json](https://api.vaultscope.de/api/openapi/storefront.json) lists every endpoint a key can call; `x-required-permission` names the permission |
