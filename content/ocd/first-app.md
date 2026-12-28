@@ -1,6 +1,6 @@
 ---
 related: ocd/overview, ocd/domains, getting-started/ordering
-ref: Deploy Infrastructure | https://vaultscope.de/dashboard/new?category=odp
+ref: New service | https://vaultscope.de/dashboard/new?category=odp
 ---
 
 # Tutorial: deploy your first app
@@ -9,19 +9,19 @@ This walkthrough deploys Uptime Kuma, a monitoring tool, and puts it on its own 
 
 ## 1. Choose the app
 
-Open [Deploy Infrastructure](https://vaultscope.de/dashboard/new?category=odp), choose **One-Click Deploy** and select **Uptime Kuma**. The entry shows its licence, source and minimum plan.
+Select [New service](https://vaultscope.de/dashboard/new?category=odp) and choose **Uptime Kuma**. The entry shows its licence, source and minimum plan.
 
 ## 2. Choose a plan and order
 
-Pick a plan that meets the minimum, fill in any required variables, accept the terms and [pay](../getting-started/ordering.md#place-an-order).
+Pick a size, fill in any required settings, accept the terms and [pay](../getting-started/ordering.md#place-an-order).
 
 ## 3. Wait for it to start
 
-Follow **Dashboard → Orders** until the order is Active. Then open **Dashboard → OCD**: the app shows as running. If not, read **Container Logs**.
+The app appears under **Services** as "Being set up" and shows **Running** after a few minutes. If it does not start, open it and read **Logs**.
 
 ## 4. Open it
 
-The app already has a free `*.vaultscope.dev` address with HTTPS. You find it under **Domains & Routing**. Open it and create the app's admin account straight away, before someone else does.
+The app already has a free `*.vaultscope.dev` address with HTTPS. Select **Open** at the top of its page and create the app's admin account straight away, before someone else does.
 
 ## 5. Use your own domain (optional)
 
@@ -29,10 +29,10 @@ With the [Domain Add-On](domains.md#what-is-included), add a domain such as `sta
 
 ## 6. Keep it safe
 
-- Update when the app page offers a newer version.
-- [Export](export.md) the Compose definition and back up your data.
-- Use the [OCD Panel](panel.md) for the console and files.
+- Turn on **Back up every night** under [Backups](backups.md).
+- Select **Update** on the overview when a newer version is available, or turn on [automatic updates](automation.md#automatic-updates).
+- [Set up an alert](../account/alerts.md) for crashes and full storage.
 
 ## Stop paying
 
-Cancel at period end on the app page. Save what you need before the end date.
+Choose **Settings → Cancel service → At period end**. Download a backup of what you need before the end date.
