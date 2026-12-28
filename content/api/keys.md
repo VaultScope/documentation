@@ -60,6 +60,15 @@ Permissions do not include each other: a key with `services:power` also needs `s
 | API only (full) | everything | api |
 | Full access | everything | api, mcp |
 
+## Which permissions for which job
+
+| You want | Permissions | Channels |
+|---|---|---|
+| An assistant that can order OCD apps and nothing else | `orders:ocd` | mcp |
+| A pipeline that restarts an app after changing its configuration | `ocd:manage` `services:power` | api |
+| A dashboard for invoices and service status | `billing:read` `services:read` | api |
+| An assistant that reads logs and files tickets | `ocd:read` `services:read` `tickets:write` | mcp |
+
 ## Channels
 
 | Key channels | Direct REST call | Hosted MCP server |
